@@ -2,15 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 
-const SITES: Record<string, { base: string }> = {
-  icfab: { base: '/ic-fab-exam-guide/' },
-  saba: { base: '/saba-body-antenna-guide/' }
-};
+const SITES = ['icfab', 'saba'];
 
 export default defineConfig(({ mode }) => {
-  const site = SITES[mode] ? mode : 'icfab';
+  const site = SITES.includes(mode) ? mode : 'icfab';
   return {
-    base: SITES[site].base,
+    // Relative asset paths: the same build works at a domain root (Vercel, Netlify)
+    // and under a sub-path (GitHub Pages /repo-name/).
+    base: './',
     plugins: [react()],
     resolve: {
       alias: {
