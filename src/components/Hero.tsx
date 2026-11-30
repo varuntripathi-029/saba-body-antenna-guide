@@ -8,6 +8,7 @@ import Magnet from './rb/Magnet';
 import Particles from './rb/Particles';
 import Threads from './rb/Threads';
 import ShinyText from './rb/ShinyText';
+import ErrorBoundary from './ErrorBoundary';
 import C from '../lib/content';
 import site from '@site';
 
@@ -32,6 +33,7 @@ export default function Hero({ onStudy, onQuiz }: { onStudy: () => void; onQuiz:
   return (
     <header className="hero" ref={ref}>
       <div className="hero-bg" aria-hidden="true">
+        <ErrorBoundary name="hero background">
         {site.background === 'particles' ? (
           <Particles
             particleCount={320}
@@ -51,6 +53,7 @@ export default function Hero({ onStudy, onQuiz }: { onStudy: () => void; onQuiz:
         ) : (
           <Threads color={c.accent} accentColor={c.fg} amplitude={1.1} distance={0.2} enableMouseInteraction lineCount={34} speed={0.7} paused={paused} />
         )}
+        </ErrorBoundary>
         <div className="hero-fade" />
       </div>
 

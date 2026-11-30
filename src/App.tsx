@@ -3,6 +3,7 @@ import { LayoutGroup, motion } from 'motion/react';
 import ClickSpark from './components/rb/ClickSpark';
 import ScrollVelocity from './components/rb/ScrollVelocity';
 import Hero from './components/Hero';
+import ErrorBoundary from './components/ErrorBoundary';
 import Study from './views/Study';
 import Flashcards from './views/Flashcards';
 import Quiz from './views/Quiz';
@@ -58,11 +59,15 @@ export default function App() {
   return (
     <ClickSpark sparkColor={[site.colors.accent, site.colors.key]} sparkSize={9} sparkRadius={22} sparkCount={9} duration={420}>
       <div className="app">
-        <Hero onStudy={() => go('study')} onQuiz={() => go('quiz')} />
+        <ErrorBoundary name="hero">
+          <Hero onStudy={() => go('study')} onQuiz={() => go('quiz')} />
+        </ErrorBoundary>
 
-        <div className="marquee" aria-hidden="true">
-          <ScrollVelocity texts={site.marquee} velocity={36} className="marquee-text" numCopies={6} />
-        </div>
+        <ErrorBoundary name="marquee">
+          <div className="marquee" aria-hidden="true">
+            <ScrollVelocity texts={site.marquee} velocity={36} className="marquee-text" numCopies={6} />
+          </div>
+        </ErrorBoundary>
 
         <div className="modebar">
           <div className="modebar-inner">

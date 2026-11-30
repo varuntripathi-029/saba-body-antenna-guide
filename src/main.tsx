@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import site from '@site';
 import App from './App';
+import ErrorBoundary from './components/ErrorBoundary';
 import './styles.css';
 
 const root = document.documentElement;
@@ -28,6 +29,18 @@ Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary
+      name="app"
+      fallback={
+        <div className="boot">
+          <div>
+            <b>Something broke while loading the guide.</b>
+            <a href={`${location.pathname}?v=${Date.now()}`}>Reload the page</a>
+          </div>
+        </div>
+      }
+    >
+      <App />
+    </ErrorBoundary>
   </StrictMode>
 );

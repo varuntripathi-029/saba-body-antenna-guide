@@ -4,14 +4,56 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="%VITE_DESC%" />
-    <meta name="theme-color" content="#F2F3F1" />
+    <meta name="theme-color" content="%VITE_BG%" />
     <title>%VITE_TITLE%</title>
+    <style>
+      html, body { background: %VITE_BG%; color: #16181b; margin: 0; }
+      .boot { min-height: 100vh; display: grid; place-items: center; padding: 24px; font: 500 15px/1.5 system-ui, sans-serif; text-align: center; }
+      .boot b { display: block; font-size: 20px; margin-bottom: 6px; }
+      .boot a { color: inherit; font-weight: 700; }
+    </style>
+    <script>
+      // If a cached copy of this page points at script files from an older deploy, they 404 and the page
+      // would stay blank. Reload once to pick up the fresh build; if that still fails, explain instead.
+      (function () {
+        var KEY = 'guide:reloaded-for-stale-build';
+        function fail() {
+          var r = document.getElementById('root');
+          if (r && !r.hasChildNodes()) {
+            r.innerHTML = '<div class="boot"><div><b>The guide didn’t load.</b>Your browser may have an old copy cached. <a href="' + location.pathname + '?v=' + Date.now() + '">Reload the latest version</a>.</div></div>';
+          }
+        }
+        function recover() {
+          try {
+            if (!sessionStorage.getItem(KEY)) {
+              sessionStorage.setItem(KEY, '1');
+              location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+              return;
+            }
+          } catch (e) {}
+          fail();
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && /\/assets\//.test(t.src || t.href || '')) recover();
+        }, true);
+        window.addEventListener('vite:preloadError', function (e) { e.preventDefault(); recover(); });
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var r = document.getElementById('root');
+            if (r && r.hasChildNodes()) { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+            else fail();
+          }, 6000);
+        });
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="%VITE_FONTS%" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript><div class="boot"><div><b>JavaScript is off.</b>This study guide needs JavaScript to run.</div></div></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
