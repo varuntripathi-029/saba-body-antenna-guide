@@ -37,18 +37,19 @@ export default function Hero({ onStudy, onQuiz }: { onStudy: () => void; onQuiz:
             particleCount={320}
             particleSpread={10}
             speed={0.1}
-            particleColors={[c.accent, c.key, c.warn]}
+            particleColors={[c.fg, c.key, c.accent]}
+            lightMode
             moveParticlesOnHover
             particleHoverFactor={1.2}
             particleBaseSize={160}
             sizeRandomness={0.8}
-            glow={0.6}
+            glow={0.2}
             connections
             connectionDistance={120}
             paused={paused}
           />
         ) : (
-          <Threads color={c.accent} accentColor={c.key} amplitude={1.1} distance={0.2} enableMouseInteraction lineCount={34} speed={0.7} paused={paused} />
+          <Threads color={c.accent} accentColor={c.fg} amplitude={1.1} distance={0.2} enableMouseInteraction lineCount={34} speed={0.7} paused={paused} />
         )}
         <div className="hero-fade" />
       </div>

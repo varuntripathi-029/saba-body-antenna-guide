@@ -5,6 +5,7 @@ import App from './App';
 import './styles.css';
 
 const root = document.documentElement;
+root.dataset.site = site.key;
 const c = site.colors;
 const vars: Record<string, string> = {
   '--bg': c.bg,

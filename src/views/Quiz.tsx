@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import GradientText from '../components/rb/GradientText';
 import CountUp from '../components/rb/CountUp';
 import ChapterSelect from '../components/ChapterSelect';
 import C, { chapterName } from '../lib/content';
 import { pick, shuffle } from '../lib/store';
-import site from '@site';
 import type { Question } from '../types';
 
 interface Props {
@@ -56,7 +54,6 @@ export default function Quiz({ best, setBest }: Props) {
   const finished = qs && qi >= qs.length;
   const pct = qs && qs.length ? Math.round((score / qs.length) * 100) : 0;
   const q = qs && !finished ? qs[qi] : null;
-  const c = site.colors;
 
   return (
     <div className="view">
@@ -124,9 +121,9 @@ export default function Quiz({ best, setBest }: Props) {
         {finished && qs && (
           <motion.div key="result" className="qbox result" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
             <div className="meta">Result</div>
-            <GradientText colors={[c.accent, c.key, c.warn, c.accent]} animationSpeed={6} className="score">
-              <CountUp to={score} duration={1.2} /> / {qs.length}
-            </GradientText>
+            <div className="score">
+              <CountUp to={score} duration={1.2} /> <span className="score-of">/ {qs.length}</span>
+            </div>
             <p>
               {pct === 100
                 ? 'PERFECT SCORE. Absolute giga chad. The syllabus should be studying YOU. Go flex on the group chat, then next chapter.'

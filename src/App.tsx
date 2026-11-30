@@ -56,7 +56,7 @@ export default function App() {
   };
 
   return (
-    <ClickSpark sparkColor={[site.colors.accent, site.colors.key, site.colors.warn]} sparkSize={9} sparkRadius={22} sparkCount={9} duration={420}>
+    <ClickSpark sparkColor={[site.colors.accent, site.colors.key]} sparkSize={9} sparkRadius={22} sparkCount={9} duration={420}>
       <div className="app">
         <Hero onStudy={() => go('study')} onQuiz={() => go('quiz')} />
 

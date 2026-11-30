@@ -40,10 +40,11 @@ function BlockView({ block }: { block: Block }) {
     return (
       <SpotlightCard
         className="think"
-        spotlightColor={`${c.accent}55`}
+        spotlightColor={`${c.accent}26`}
+        theme="light"
         spotlightSize={320}
         borderGlow={0.8}
-        style={{ ['--spotlight-card-surface' as string]: c.accentSoft, ['--spotlight-card-border' as string]: `${c.accent}55`, ['--spotlight-card-shadow' as string]: 'none' }}
+        style={{ ['--spotlight-card-surface' as string]: c.accentSoft, ['--spotlight-card-border' as string]: `${c.accent}40`, ['--spotlight-card-shadow' as string]: 'none' }}
       >
         <span className="box-label">{block.label}</span>
         <div dangerouslySetInnerHTML={{ __html: block.html }} />
@@ -168,7 +169,7 @@ export default function Study({ done, setDone }: Props) {
                 {C.VIBE[sec.id] && (
                   <Reveal>
                     <div className="vibe">
-                      <ShinyText text="VIBE CHECK" className="vibe-tag" color={site.colors.accent} shineColor="#ffffff" speed={3} />
+                      <ShinyText text="VIBE CHECK" className="vibe-tag" color={site.colors.accent} shineColor={site.colors.fg} speed={3} />
                       <p>{C.VIBE[sec.id]}</p>
                     </div>
                   </Reveal>
