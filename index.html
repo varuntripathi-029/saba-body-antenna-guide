@@ -11,17 +11,23 @@
       .boot { min-height: 100vh; display: grid; place-items: center; padding: 24px; font: 500 15px/1.5 system-ui, sans-serif; text-align: center; }
       .boot b { display: block; font-size: 20px; margin-bottom: 6px; }
       .boot a { color: inherit; font-weight: 700; }
+      .boot-err { margin: 16px auto 0; max-width: 680px; text-align: left; white-space: pre-wrap; word-break: break-word; font: 12px/1.45 ui-monospace, monospace; background: rgba(0,0,0,.05); padding: 12px; border-radius: 8px; }
     </style>
     <script>
-      // If a cached copy of this page points at script files from an older deploy, they 404 and the page
-      // would stay blank. Reload once to pick up the fresh build; if that still fails, explain instead.
+      // Never leave a blank page. (1) If cached HTML points at script files from an older deploy, reload once
+      // with a cache-busting query. (2) If the app still hasn't rendered, show what went wrong.
       (function () {
         var KEY = 'guide:reloaded-for-stale-build';
-        function fail() {
+        var errors = [];
+        function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+        function rendered() { var r = document.getElementById('root'); return !!(r && r.querySelector('.app')); }
+        function show(title, text) {
           var r = document.getElementById('root');
-          if (r && !r.hasChildNodes()) {
-            r.innerHTML = '<div class="boot"><div><b>The guide didn’t load.</b>Your browser may have an old copy cached. <a href="' + location.pathname + '?v=' + Date.now() + '">Reload the latest version</a>.</div></div>';
-          }
+          if (!r || rendered()) return;
+          var detail = errors.length ? errors.slice(0, 3).join('\n') : 'No error was reported.';
+          r.innerHTML = '<div class="boot"><div><b>' + title + '</b>' + text +
+            ' <a href="' + location.pathname + '?v=' + Date.now() + '">Reload the latest version</a>.' +
+            '<pre class="boot-err">' + esc(detail) + '\n\n' + esc(navigator.userAgent) + '</pre></div></div>';
         }
         function recover() {
           try {
@@ -31,19 +37,28 @@
               return;
             }
           } catch (e) {}
-          fail();
+          show('The guide didn\u2019t load.', 'A script file failed to download.');
         }
         window.addEventListener('error', function (e) {
           var t = e.target;
-          if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && /\/assets\//.test(t.src || t.href || '')) recover();
+          if (t && t !== window && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) {
+            var url = t.src || t.href || '';
+            errors.push('Failed to load: ' + url);
+            if (/\/assets\//.test(url)) recover();
+            return;
+          }
+          errors.push((e.message || 'Error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ':' + e.colno + ')' : ''));
+          if (!rendered()) setTimeout(function () { show('The guide hit an error while starting.', 'Please send this message to whoever shared the guide.'); }, 300);
         }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason; errors.push('Unhandled: ' + (r && (r.stack || r.message) || r));
+        });
         window.addEventListener('vite:preloadError', function (e) { e.preventDefault(); recover(); });
         window.addEventListener('load', function () {
           setTimeout(function () {
-            var r = document.getElementById('root');
-            if (r && r.hasChildNodes()) { try { sessionStorage.removeItem(KEY); } catch (e) {} }
-            else fail();
-          }, 6000);
+            if (rendered()) { try { sessionStorage.removeItem(KEY); } catch (e) {} return; }
+            show('The guide is taking too long to start.', 'It may still be loading on a slow connection.');
+          }, 15000);
         });
       })();
     </script>
