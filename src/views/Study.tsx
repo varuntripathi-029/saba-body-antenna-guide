@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import AnimatedContent from '../components/rb/AnimatedContent';
 import SpotlightCard from '../components/rb/SpotlightCard';
 import SplitText from '../components/rb/SplitText';
@@ -64,6 +64,7 @@ export default function Study({ done, setDone }: Props) {
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const [now, setNow] = useState<{ stage: StageRef; label: string }>({ stage: 0, label: C.sections[0]?.title ?? '' });
   const [show, setShow] = useState(false);
+  const pendingScroll = useRef<string | null>(null);
   const anchors = useRef<Anchor[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -115,6 +116,27 @@ export default function Study({ done, setDone }: Props) {
     };
   }, [collect, closed]);
 
+  /** Collapse/expand from the end-of-chapter bar. After collapsing, bring the chapter title back into view
+   *  so the reader isn't left staring at whatever came below. */
+  const toggle = (id: string) => {
+    const closing = !closed[id];
+    if (closing) pendingScroll.current = id;
+    setClosed((p) => ({ ...p, [id]: closing }));
+  };
+
+  // Runs right after React has applied the collapse to the DOM: jump to the chapter title
+  // (instant, because the content above just vanished and a smooth scroll would start from a stale spot).
+  useLayoutEffect(() => {
+    const id = pendingScroll.current;
+    if (!id) return;
+    pendingScroll.current = null;
+    const el = document.getElementById(id);
+    if (!el) return;
+    const bar = document.querySelector('.modebar') as HTMLElement | null;
+    const offset = (bar?.offsetHeight ?? 0) + 16;
+    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - offset, behavior: 'instant' as ScrollBehavior });
+  }, [closed]);
+
   const jump = (stage: number) => {
     const a = anchors.current.find((x) => x.stage === stage);
     a?.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -130,9 +152,10 @@ export default function Study({ done, setDone }: Props) {
           </a>
         ))}
       </nav>
-      {C.sections.map((sec) => {
+      {C.sections.map((sec, idx) => {
         const isChapter = chapterIds.has(sec.id);
         const isClosed = !!closed[sec.id];
+        const next = C.sections.slice(idx + 1).find((s) => chapterIds.has(s.id) || s.id === 'last');
         return (
           <section key={sec.id} id={sec.id} className={`ch${done[sec.id] ? ' is-done' : ''}`}>
             <Reveal>
@@ -150,17 +173,7 @@ export default function Study({ done, setDone }: Props) {
                     to={{ opacity: 1, y: 0 }}
                     textAlign="left"
                   />
-                  {isChapter && (
-                    <div className="ch-actions">
-                      <label className="done-tog">
-                        <input type="checkbox" checked={!!done[sec.id]} onChange={(e) => setDone(sec.id, e.target.checked)} />
-                        <span>{done[sec.id] ? 'ate it ✓' : 'mark as ate'}</span>
-                      </label>
-                      <button type="button" className="ghost-btn" onClick={() => setClosed((p) => ({ ...p, [sec.id]: !isClosed }))}>
-                        {isClosed ? 'expand' : 'collapse'}
-                      </button>
-                    </div>
-                  )}
+                  {isChapter && done[sec.id] && <span className="done-badge">ate it ✓</span>}
                 </div>
               </header>
             </Reveal>
@@ -180,6 +193,30 @@ export default function Study({ done, setDone }: Props) {
                   </Reveal>
                 ))}
               </>
+            )}
+            {isChapter && (
+              <div className={`ch-end${done[sec.id] ? ' is-done' : ''}${isClosed ? ' is-closed' : ''}`}>
+                <span className="ch-end-q">{isClosed ? 'Collapsed.' : done[sec.id] ? 'Ate this chapter.' : `Finished “${sec.title}”?`}</span>
+                <div className="ch-end-actions">
+                  <motion.button
+                    type="button"
+                    className={`btn ${done[sec.id] ? 'good' : 'primary'}`}
+                    aria-pressed={!!done[sec.id]}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setDone(sec.id, !done[sec.id])}
+                  >
+                    {done[sec.id] ? 'ate it ✓ (undo)' : 'Mark as ate'}
+                  </motion.button>
+                  <button type="button" className="btn" onClick={() => toggle(sec.id)}>
+                    {isClosed ? 'Expand' : 'Collapse'}
+                  </button>
+                  {next && (
+                    <a className="ch-next" href={`#${next.id}`}>
+                      Next: {next.title} ↓
+                    </a>
+                  )}
+                </div>
+              </div>
             )}
           </section>
         );
