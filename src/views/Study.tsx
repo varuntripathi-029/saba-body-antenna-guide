@@ -33,9 +33,9 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, title }: { block: Block; title: string }) {
   const c = site.colors;
-  if (block.type === 'flow') return <Mermaid code={block.code} />;
+  if (block.type === 'flow') return <Mermaid code={block.code} title={title} />;
   if (block.type === 'think')
     return (
       <SpotlightCard
@@ -187,11 +187,14 @@ export default function Study({ done, setDone }: Props) {
                     </div>
                   </Reveal>
                 )}
-                {sec.blocks.map((b, i) => (
-                  <Reveal key={i}>
-                    <BlockView block={b} />
-                  </Reveal>
-                ))}
+                {sec.blocks.map((b, i) => {
+                  const flowNo = sec.blocks.slice(0, i + 1).filter((x) => x.type === 'flow').length;
+                  return (
+                    <Reveal key={i}>
+                      <BlockView block={b} title={`${sec.title} – flowchart ${flowNo}`} />
+                    </Reveal>
+                  );
+                })}
               </>
             )}
             {isChapter && (

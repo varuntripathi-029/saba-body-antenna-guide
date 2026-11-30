@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Mermaid as MermaidApi } from 'mermaid';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import site from '@site';
+import FlowViewer from './FlowViewer';
 
 let loader: Promise<MermaidApi> | null = null;
 let counter = 0;
@@ -20,6 +21,7 @@ function getMermaid(): Promise<MermaidApi> {
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
+        htmlLabels: false,
         theme: 'base',
         fontFamily: site.fonts.body,
         themeVariables: {
@@ -41,7 +43,7 @@ function getMermaid(): Promise<MermaidApi> {
           edgeLabelBackground: c.surface,
           titleColor: c.fg
         },
-        flowchart: { htmlLabels: true, curve: 'basis', padding: 12, nodeSpacing: 34, rankSpacing: 42 }
+        flowchart: { htmlLabels: false, curve: 'basis', padding: 12, nodeSpacing: 34, rankSpacing: 42 }
       });
       return mermaid;
     });
@@ -50,10 +52,11 @@ function getMermaid(): Promise<MermaidApi> {
 }
 
 /** Renders a mermaid flowchart once it scrolls near the viewport. */
-export default function Mermaid({ code }: { code: string }) {
+export default function Mermaid({ code, title }: { code: string; title: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [svg, setSvg] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -87,7 +90,13 @@ export default function Mermaid({ code }: { code: string }) {
   return (
     <div className="flow" ref={ref}>
       {svg ? (
-        <div className="flow-svg" dangerouslySetInnerHTML={{ __html: svg }} />
+        <>
+          <button type="button" className="flow-open" onClick={() => setOpen(true)} aria-label={`Enlarge flowchart: ${title}`}>
+            <span className="flow-hint" aria-hidden="true">⤢ Tap to enlarge</span>
+            <div className="flow-svg" dangerouslySetInnerHTML={{ __html: svg }} />
+          </button>
+          <FlowViewer svg={open ? svg : null} title={title} onClose={() => setOpen(false)} />
+        </>
       ) : failed ? (
         <pre className="flow-fallback">{code}</pre>
       ) : (

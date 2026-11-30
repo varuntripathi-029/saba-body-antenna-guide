@@ -220,3 +220,23 @@ html[data-site="saba"]{--texture:linear-gradient(rgba(179,18,46,.10) 1px,transpa
 .wrap,.hero-inner{position:relative}
 .result .score{color:var(--fg)}
 .score-of{color:var(--muted);font-size:.5em;font-weight:600}
+
+/* flowchart: click to open the zoom viewer */
+.flow-open{display:flex;flex-direction:column;gap:8px;position:relative;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;border-radius:10px}
+.flow-open:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.flow-hint{align-self:flex-end;font:600 .74rem var(--f-mono);color:var(--key);background:var(--key-soft);border:1px solid color-mix(in srgb,var(--key) 30%,transparent);padding:4px 9px;border-radius:999px;transition:background .2s,color .2s}
+.flow-open:hover .flow-hint{background:var(--key);color:var(--surface)}
+.flow-open:hover .flow-svg svg{opacity:.92}
+
+/* full-screen zoom viewer */
+.viewer{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(6px)}
+.viewer-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--surface)}
+.viewer-title{font:700 1rem var(--f-display);min-width:0}
+.viewer-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.viewer-tools .btn{padding:8px 13px;min-width:40px}
+.viewer-zoom{font:600 .8rem var(--f-mono);color:var(--muted);min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.viewer-stage{position:relative;flex:1;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.viewer-stage:active{cursor:grabbing}
+.viewer-canvas{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.viewer-canvas svg{display:block;width:100%!important;height:100%!important;max-width:none!important}
+.viewer-hint{margin:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));text-align:center;font:500 .76rem var(--f-mono);color:var(--muted);border-top:1px solid var(--line);background:var(--surface)}
