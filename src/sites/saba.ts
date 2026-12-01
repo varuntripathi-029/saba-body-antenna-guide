@@ -23,7 +23,7 @@ const site: SiteConfig = {
   ],
   stageOf: (id) => {
     if (id === 'plan' || id === 'big') return 0;
-    if (id === 'last') return 'done' as StageRef;
+    if (id === 'last' || id === 'fx') return 'done' as StageRef;
     const i = ORDER.indexOf(id);
     return i >= 0 ? i + 1 : null;
   },
@@ -49,10 +49,10 @@ const site: SiteConfig = {
   },
   marquee: ['LOCK IN · NO CAP · AURA FARMING · LINK MARGIN > 20 dB · ', 'SENSE → TRANSMIT → DON’T COOK THE PATIENT · '],
   heroStats: [
-    { label: 'chapters', value: 13 },
-    { label: 'flowcharts', value: 14 },
-    { label: 'flashcards', value: 99 },
-    { label: 'quiz questions', value: 56 }
+    { label: 'chapters', value: 14 },
+    { label: 'flowcharts', value: 20 },
+    { label: 'flashcards', value: 135 },
+    { label: 'quiz questions', value: 70 }
   ]
 };
 

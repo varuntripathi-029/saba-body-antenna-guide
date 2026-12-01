@@ -6,7 +6,7 @@ An interactive exam-prep website for antennas and telemetry for the human body (
 
 ## What's inside
 
-- **Study:** 13 chapters, 14 flowcharts, 99 flashcards, 56 quiz questions. Every chapter has a "Giga-chad mindset" box, "Don't get cooked" exam traps, and a vibe check
+- **Study:** 13 chapters plus a formula vault, 20 flowcharts, 135 flashcards, 70 quiz questions, SAR graphs and worked numericals. Every chapter has a "Giga-chad mindset" box, "Don't get cooked" exam traps, and a vibe check
 - **Slide figures:** 38 diagrams from the course PDFs, placed under the topic they explain; click any to zoom
 - **Flashcards** with a 3D flip, keyboard shortcuts and chapter filters
 - **Quiz** with instant feedback and an explanation for every answer

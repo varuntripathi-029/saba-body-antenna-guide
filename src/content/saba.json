@@ -64,6 +64,10 @@
    "label": "Integration"
   },
   {
+   "id": "fx",
+   "label": "Formulas"
+  },
+  {
    "id": "last",
    "label": "Last hour"
   }
@@ -76,7 +80,7 @@
    "blocks": [
     {
      "type": "html",
-     "html": "<p>Sixteen hours. Most people spend that doom-scrolling. You're about to turn it into a grade. Three PDFs, cut into 13 bite-size chapters. For each one: read the guide (20% of the time), skim the matching slides, then say the flowchart out loud without looking.</p>\n<div class=\"tbl\"><table class=\"plan\">\n<tr><th>PDF</th><th>Chapters</th><th>Time</th></tr>\n<tr><td>SABA 1</td><td>5G · wearable antennas · IoT + smart healthcare · antennas for IoT</td><td>4 h</td></tr>\n<tr><td>SABA 2</td><td>Telemetry data links + heating · biosensors · sensing tech · power issues</td><td>5.5 h</td></tr>\n<tr><td>SABA 7</td><td>Implantable/ingestible antennas · phantoms · <b>SAR</b> · <b>link budget</b> · electronics integration</td><td>6 h</td></tr>\n<tr><td>—</td><td>Last hour: numbers + formulas + flowcharts from memory</td><td>0.5 h</td></tr>\n</table></div>"
+     "html": "<p>Sixteen hours. Most people spend that doom-scrolling. You're about to turn it into a grade. Three PDFs, cut into 13 bite-size chapters plus a formula vault. For each one: read the guide (20% of the time), skim the matching slides, then say the flowchart out loud without looking.</p>\n<div class=\"tbl\"><table class=\"plan\">\n<tr><th>PDF</th><th>Chapters</th><th>Time</th></tr>\n<tr><td>SABA 1</td><td>5G · wearable antennas · IoT + smart healthcare · antennas for IoT</td><td>3.5 h</td></tr>\n<tr><td>SABA 2</td><td>Telemetry data links + heating · biosensors · sensing tech · power issues</td><td>5 h</td></tr>\n<tr><td>SABA 7</td><td>Implantable/ingestible antennas · phantoms · <b>SAR</b> · <b>link budget</b> · electronics integration</td><td>6 h</td></tr>\n<tr><td>All</td><td><b>Formula vault</b>: every equation + practice numericals</td><td>1 h</td></tr>\n<tr><td>—</td><td>Last hour: numbers + formulas + flowcharts from memory</td><td>0.5 h</td></tr>\n</table></div>"
     }
    ]
   },
@@ -166,6 +170,14 @@
      "type": "trap",
      "label": "Don't get cooked",
      "html": "mid-band is the <b>most deployed</b>, not mmWave. mmWave is the fastest but has the worst range."
+    },
+    {
+     "type": "html",
+     "html": "<h3>MIMO inside a body area network</h3>\n<ul>\n<li><b>What:</b> several antennas at transmitter and/or receiver (on-body nodes, hub, or inside an implant/capsule) using spatial diversity and spatial multiplexing.</li>\n<li><b>Diversity gain</b>: body movement causes deep fades and shadowing; uncorrelated branches don't fade together → reliability ↑, needed Pt ↓, SAR ↓.</li>\n<li><b>Multiplexing gain</b>: parallel streams → capacity ≈ <code>min(N_t, N_r) · B log₂(1 + SNR)</code> → high data rate (capsule video, implant MIMO up to ~150 Mbps in slides).</li>\n<li><b>How it fits</b>: 2×2 MIMO textile patches on the torso, MIMO on wrist/head; implant MIMO in skin/capsule; combine with UWB for 5G wearables.</li>\n<li><b>Design must-haves</b>: <b>isolation ≥ 15–20 dB</b> between elements (decoupling slots, EBG, neutralisation lines, orthogonal polarization), low envelope correlation coefficient <b>ECC &lt; 0.5</b>, diversity gain ≈ 10 dB, low SAR.</li>\n<li><b>Hard part</b>: tiny space → elements are close → mutual coupling; body changes channel quickly.</li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>5G wearables: scope, advantages, challenges</h3>\n<div class=\"tbl\"><table>\n<tr><th>Scope / advantages over 3G/4G/BLE wearables</th><th>Challenges</th></tr>\n<tr><td><ul>\n<li>Multi-Gbps (eMBB) → AR/VR glasses, live HD video, remote diagnosis</li>\n<li>Ultra-low latency ≈ 1 ms (URLLC) → remote surgery, haptics, fall/cardiac alarms in real time</li>\n<li>Massive IoT (mMTC) → thousands of body sensors per km²</li>\n<li>Direct connection to network/cloud (no phone in the middle), edge computing</li>\n<li>Better energy efficiency per bit, network slicing for medical QoS</li>\n<li>Smart healthcare: continuous remote monitoring, telemedicine, elderly care (AAL)</li>\n</ul></td><td><ul>\n<li><b>mmWave</b> blocked by body/walls, high path loss, short range → needs beamforming + dense small cells</li>\n<li>Antenna: small, flexible, wideband, MIMO, conformal — and still efficient near the lossy body</li>\n<li><b>Body effects</b>: detuning, shadowing, absorption, bending</li>\n<li><b>SAR / power density</b> limits at higher frequency (heating is surface-concentrated)</li>\n<li><b>Battery life</b>: high data rate = high power; heat dissipation</li>\n<li>Security + privacy of health data, interference, cost, standardisation, coverage in rural areas</li>\n</ul></td></tr>\n</table></div>"
     }
    ]
   },
@@ -246,6 +258,18 @@
        "source": "SABA 1 · slide 23"
       }
      ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Wearable vs implantable: design constraints, efficiency, safety</h3>\n<div class=\"tbl\"><table>\n<tr><th>Aspect</th><th>Wearable (on-body)</th><th>Implantable (in-body)</th></tr>\n<tr><td>Medium around it</td><td>air on one side, body on the other</td><td>fully surrounded by lossy tissue (high ε_r, σ)</td></tr>\n<tr><td>Size</td><td>cm scale, moderately constrained</td><td>mm scale (≈ 10–500 mm³), extreme miniaturization</td></tr>\n<tr><td>Materials</td><td>textiles, conductive fabric, Kapton, flexible polymers</td><td>biocompatible only: alumina, PEEK, silicone, titanium, parylene</td></tr>\n<tr><td>Mechanical</td><td>must bend, crumple, survive washing, sweat</td><td>rigid or conformal, must be hermetic for years</td></tr>\n<tr><td>Detuning cause</td><td>bending, body proximity, moving air gap</td><td>tissue type, depth, electronics/battery nearby</td></tr>\n<tr><td>Efficiency</td><td>moderate (≈ 30–70%), gain ≈ 0 to few dBi</td><td>very low (often &lt; 1%), gain ≈ −20 to −35 dBi</td></tr>\n<tr><td>Frequency</td><td>ISM 2.45/5.8 GHz, UWB, 5G mmWave</td><td>MICS 402 MHz, WMTS, midfield, ISM 915 MHz/2.45 GHz</td></tr>\n<tr><td>Safety</td><td>SAR (1.6 W/kg 1 g / 2 W/kg 10 g); ground plane / EBG shields body</td><td>SAR + <b>Pt ≤ 25 µW</b>, tissue heating (≤ 1 °C), toxicity, immune rejection</td></tr>\n<tr><td>Fix if broken</td><td>take it off</td><td>surgery</td></tr>\n</table></div>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Miniaturization: why it matters + techniques</h3>\n<p><b>Why:</b> less tissue damage and easier surgery/swallowing, more room for battery and electronics, comfort, lower cost; but λ at MICS 402 MHz is ≈ 75 cm in air, so the antenna must be <b>electrically tiny</b>. Price you pay: lower gain, lower efficiency, narrower bandwidth.</p>\n<ul>\n<li><b>High-permittivity substrate/superstrate</b> (λ_g = λ₀/√ε_r) — e.g. RT/duroid 6010 ε_r 10.2.</li>\n<li><b>Shorting pin</b> (PIFA idea): quarter-wave instead of half-wave → ≈ 50% smaller.</li>\n<li><b>Meandering / spiral arms</b>: longer current path in the same area.</li>\n<li><b>Slots and open-ended cuts</b> in radiator and ground plane: lengthen current path, lower f.</li>\n<li><b>Stacked / multilayer patches</b>, folded structures (3D use of volume).</li>\n<li><b>Fractal geometries</b>, metamaterial/<b>reactive impedance substrate (RIS)</b> loading, lumped capacitive loading.</li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Role of biocompatible materials</h3>\n<ul>\n<li><b>Protect the body</b>: no toxicity, no immune rejection, no inflammation from metal/substrate contact.</li>\n<li><b>Protect the antenna</b>: keep conductive body fluids from shorting the radiator; stop corrosion.</li>\n<li><b>Electrical role</b>: the coating is a buffer between antenna and lossy tissue → <b>less detuning, less near-field loss, lower SAR</b>; a high-ε coating (alumina) also helps miniaturize.</li>\n<li><b>Examples</b>: ceramic alumina Al₂O₃ (ε_r 9.8, 0.25 mm), zirconia (ε_r ≈ 29), PEEK (ε_r 3.2), Teflon, silicone/PDMS, parylene-C, MACOR, titanium cases; substrates like ULTRALAM 3850HT.</li>\n<li>Thin coating → better radiation but more risk; thicker → safer but bulkier. Antennas are designed to be robust to coating thickness.</li>\n</ul>"
     }
    ]
   },
@@ -463,6 +487,15 @@
        "source": "SABA 2 · slide 27"
       }
      ]
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\nS[\"Sample with analyte (glucose, DNA, antigen)\"] --> R[\"Bioreceptor: enzyme / antibody / DNA / cell (selective)\"]\nR --> I[\"Interface: immobilisation layer\"] --> TR[\"Transducer: electrochemical / optical / piezo / thermal\"]\nTR --> A[\"Amplifier + signal conditioning\"] --> P[\"Processor (ADC + MCU)\"] --> D[\"Display / wireless output (∝ concentration)\"]"
+    },
+    {
+     "type": "think",
+     "label": "How to draw it",
+     "html": "for the \"biosensor with diagram\" question draw this exact chain and label each box with <b>one job</b>: analyte (what you want), bioreceptor (recognises it, gives selectivity), transducer (bio event → electrical signal), electronics (amplify + process), display (result ∝ concentration). Then add one example: glucose oxidase + amperometric electrode (Clark & Lyons 1962). Done, full marks shape."
     }
    ]
   },
@@ -491,6 +524,22 @@
        "source": "SABA 2 · slide 37"
       }
      ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Classify sensors by how they interact with the body</h3>\n<div class=\"tbl\"><table>\n<tr><th>Class</th><th>Interaction</th><th>Examples</th></tr>\n<tr><td>Non-invasive (contact)</td><td>on the skin surface, no breaking of skin</td><td>ECG/EEG/EMG electrodes, PPG, pulse oximeter, temperature patch</td></tr>\n<tr><td>Non-contact</td><td>no touch at all (optical, radar, capacitive)</td><td>IR thermometer, capacitive ECG through clothes, radar breathing monitor</td></tr>\n<tr><td>Minimally invasive</td><td>just under the skin / through body openings</td><td>CGM glucose needle, microneedle patch, ingestible capsule</td></tr>\n<tr><td>Invasive (implantable)</td><td>placed inside tissue by surgery</td><td>ICP sensor, implanted glucose sensor, pacemaker leads, neural probes</td></tr>\n</table></div>\n<p>Other ways they classify: by <b>measurand</b> → physical (pressure, temperature, motion), chemical (pH, O₂, glucose), biological/biosensor (enzyme, antibody, DNA); by <b>placement</b> → wearable, implantable, ingestible; by <b>energy</b> → active (needs power) vs passive (self-generating, e.g. thermocouple, piezo).</p>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Pulse oximetry, properly</h3>\n<ul>\n<li><b>What:</b> non-invasive optical measurement of <b>arterial O₂ saturation (SpO₂)</b> and pulse rate. Probe on fingertip, earlobe, or across an infant's foot.</li>\n<li><b>Principle:</b> oxy-Hb (HbO₂) and deoxy-Hb absorb light differently. <b>Red (≈ 660 nm)</b> is absorbed more by Hb; <b>IR (≈ 940 nm)</b> more by HbO₂. Beer–Lambert: <code>A = ε · c · l</code>.</li>\n<li>Only the <b>pulsating (AC)</b> part comes from arterial blood; the steady <b>DC</b> part is skin, bone, venous blood → divide AC by DC to cancel them.</li>\n<li><b>Ratio of ratios</b> <code>R = (AC_red / DC_red) / (AC_IR / DC_IR)</code> → calibrated curve, roughly <code>SpO₂ ≈ 110 − 25R</code> (%).</li>\n<li><code>SpO₂ = HbO₂ / (HbO₂ + Hb) × 100%</code>. Normal 95–100%; &lt; 90% = hypoxaemia.</li>\n<li><b>Transmissive</b> (LED and detector on opposite sides, thin parts) vs <b>reflectance</b> (same side → forehead, chest, wrist, feet).</li>\n<li>Errors: motion artefact, poor perfusion (cold hands), nail polish, ambient light, CO poisoning (COHb looks like HbO₂).</li>\n</ul>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\nMCU[\"Microcontroller timing\"] --> DRV[\"LED driver\"] --> LED[\"Red 660 nm + IR 940 nm LEDs (alternately pulsed)\"]\nLED --> T[\"Finger / earlobe tissue\"] --> PD[\"Photodiode\"]\nPD --> TIA[\"Transimpedance amp (current → voltage)\"] --> F[\"Filters: separate AC and DC, remove ambient light\"] --> ADC[\"ADC\"]\nADC --> DSP[\"Processor: R = (AC/DC)red ÷ (AC/DC)IR → SpO₂ + pulse rate\"] --> OUT[\"Display / wireless (BLE)\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>EEG and EMG in one table</h3>\n<div class=\"tbl\"><table>\n<tr><th></th><th>EEG (Electroencephalography)</th><th>EMG (Electromyography)</th></tr>\n<tr><td>Records</td><td>electrical activity of the <b>cerebral cortex</b> (brain)</td><td>electrical activity of <b>muscles</b> during contraction</td></tr>\n<tr><td>Signal size</td><td>very small ≈ 10–100 µV</td><td>larger ≈ 0.1–5 mV</td></tr>\n<tr><td>Frequency</td><td>≈ 0.5–100 Hz: δ &lt; 4, θ 4–8, α 8–13, β 13–30, γ &gt; 30 Hz</td><td>≈ 10–500 Hz</td></tr>\n<tr><td>Electrodes</td><td>scalp, placed by the <b>International 10–20 system</b>; active electrodes (unity-gain amp at the electrode)</td><td>surface electrodes + reference electrode (or needle); dual/fabric electrodes for ambulatory use</td></tr>\n<tr><td>Chain</td><td colspan=\"2\">electrodes → instrumentation amp (high CMRR) → filters (+ 50 Hz notch) → ADC → MCU → wireless transmitter → display/cloud</td></tr>\n<tr><td>Uses</td><td>epilepsy, sleep studies, brain death, alertness/cognition, <b>brain–machine interface</b></td><td>muscular dystrophy, myositis, pinched/peripheral nerve damage, ALS, rehab devices, prosthetics, <b>gesture recognition</b> (armband)</td></tr>\n</table></div>"
     }
    ]
   },
@@ -537,6 +586,26 @@
        "source": "SABA 2 · slide 51"
       }
      ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Wireless charging techniques for implants</h3>\n<div class=\"tbl\"><table>\n<tr><th>Technique</th><th>How</th><th>Range / note</th></tr>\n<tr><td>Inductive coupling (near field)</td><td>two coils, changing B-field induces current (transformer)</td><td>mm–few cm, high efficiency when aligned; pacemakers, cochlear</td></tr>\n<tr><td>Resonant inductive / SCMR</td><td>both coils tuned to the same resonance (high Q)</td><td>mid-range up to 1–2 m; tolerant to misalignment</td></tr>\n<tr><td>Midfield</td><td>patterned source focuses energy into tissue (≈ 1.6 GHz)</td><td>deep, tiny implants (cm depth)</td></tr>\n<tr><td>Far-field RF (rectenna)</td><td>antenna catches RF, rectifier → DC</td><td>metres, low efficiency, ambient TV/cell/RFID</td></tr>\n<tr><td>Ultrasonic</td><td>piezo transducer converts acoustic waves to power</td><td>low tissue loss, deep implants</td></tr>\n<tr><td>Capacitive</td><td>electric-field coupling between plates through skin</td><td>very short range</td></tr>\n<tr><td>Optical</td><td>photovoltaic cell under skin powered by NIR light</td><td>shallow implants</td></tr>\n<tr><td>Energy harvesting</td><td>body motion (piezo shoe), heat (thermoelectric), glucose biofuel cells</td><td>µW–mW, self-powered</td></tr>\n</table></div>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\nANT[\"Receiving antenna (captures RF)\"] --> MN[\"Matching network (max power into rectifier)\"] --> LPF[\"Low-pass / HPF filter (blocks harmonics re-radiated by diode)\"]\nLPF --> RECT[\"Rectifier: Schottky diode(s) / voltage doubler\"] --> DCF[\"DC-pass filter (capacitor smooths ripple)\"] --> LOAD[\"Load: battery / supercap / sensor + DC-DC boost\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Rectenna = rectifying antenna</h3>\n<ul>\n<li><b>Operation:</b> antenna receives RF → matching network makes the diode look like 50 Ω so nothing reflects → input filter stops harmonics produced by the non-linear diode from leaking back out → <b>Schottky diode</b> (low turn-on voltage, fast) rectifies → output capacitor/DC filter removes ripple → DC feeds the load.</li>\n<li><b>Efficiency:</b> <code>η_RF→DC = P_DC / P_RF = V_DC² / (R_L · P_RF)</code>; overall <code>η = η_antenna × η_match × η_rectifier</code>.</li>\n<li><b>Received RF power (Friis):</b> <code>P_r = P_t G_t G_r (λ / 4πd)²</code>.</li>\n<li>Low input power → diode threshold dominates → efficiency drops; use voltage multipliers, low-threshold diodes, array/wideband antennas.</li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Inductive link formulas</h3>\n<div class=\"tbl\"><table>\n<tr><th>Quantity</th><th>Formula</th></tr>\n<tr><td>Resonant frequency</td><td><code>f₀ = 1 / (2π √(LC))</code></td></tr>\n<tr><td>Quality factor</td><td><code>Q = ωL / R</code></td></tr>\n<tr><td>Coupling coefficient</td><td><code>k = M / √(L₁L₂)</code>, 0 ≤ k ≤ 1</td></tr>\n<tr><td>Max power-transfer efficiency</td><td><code>η_max = k²Q₁Q₂ / (1 + √(1 + k²Q₁Q₂))²</code></td></tr>\n<tr><td>Near-field coupling range</td><td>keep d &lt; λ/10 for good coupling; reactive near field ends ≈ λ/2π</td></tr>\n<tr><td>Induced voltage</td><td><code>V = −N dΦ/dt = jωMI₁</code></td></tr>\n</table></div>\n<p>So PTE depends on <b>k²Q₁Q₂</b>: increase coupling and Q, and you win.</p>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\nE[\"Increase power transfer efficiency in tissue\"] --> K[\"Raise k: align coils, bigger Rx coil, shorter gap, ferrite cores, optimal coil geometry\"]\nE --> Q[\"Raise Q: low-loss Litz wire, high-Q resonators, double-spiral resonators\"]\nE --> R[\"Resonant / SCMR coupling: Tx and Rx tuned to the same f\"]\nE --> M[\"Impedance matching + adaptive tuning (frequency tracking as tissue changes)\"]\nE --> F[\"Optimal frequency: low enough for low tissue loss, high enough for small coils\"]\nE --> X[\"Relays / metamaterial lens / midfield focusing to steer energy\"]\nE --> S[\"Biocompatible coating + spacing to cut near-field tissue loss (also cuts SAR)\"]"
     }
    ]
   },
@@ -594,6 +663,26 @@
        "source": "SABA 7 · slide 12"
       }
      ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Ingestible vs implantable</h3>\n<div class=\"tbl\"><table>\n<tr><th>Point</th><th>Implantable</th><th>Ingestible (capsule)</th></tr>\n<tr><td>How it gets in</td><td>surgery (epidermal or deep)</td><td>swallowed, no surgery</td></tr>\n<tr><td>Time inside</td><td>months–years (permanent)</td><td>hours (≈ 8–72 h GI transit), then excreted</td></tr>\n<tr><td>Position</td><td>fixed, known depth (skin 3–4 mm, head, heart)</td><td>moving + rotating through stomach/intestine → orientation unknown</td></tr>\n<tr><td>Environment</td><td>one tissue type around it</td><td>changing: stomach, small intestine, colon (different ε_r, σ, pH)</td></tr>\n<tr><td>Antenna shape</td><td>planar, flat, tiny (mm³)</td><td>conformal / wrapped around a cylindrical capsule shell</td></tr>\n<tr><td>Data rate</td><td>low (vitals: glucose, BP, ICP)</td><td>high (video for endoscopy: Mbps) → UWB/wideband</td></tr>\n<tr><td>Power</td><td>wireless power / long-life battery, Pt ≈ −16 dBm (25 µW)</td><td>small battery, short life, Pt ≈ −4 dBm</td></tr>\n<tr><td>Examples</td><td>pacemaker, defibrillator, cochlear, glucose, ICP</td><td>wireless capsule endoscopy (WCE), SmartPill, pH/temp capsules</td></tr>\n</table></div>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Antennas that suit capsule endoscopy</h3>\n<ul>\n<li><b>Conformal antennas</b> printed on a flexible substrate and wrapped on the <b>inner or outer wall</b> of the capsule shell → leave the middle free for camera, LEDs and battery.</li>\n<li><b>Helical / spiral</b> antennas → long electrical length in a small volume.</li>\n<li><b>Loop antennas</b> → empty centre for electronics; robust to nearby metal.</li>\n<li><b>Meandered dipole / monopole</b> and <b>slot</b> antennas → compact and omnidirectional.</li>\n<li><b>UWB / wideband</b> antennas (e.g. conformal UWB dual-polarized, muscle ε_r 50.82 at 4 GHz) → high data rate for video and immunity to detuning as tissue changes.</li>\n<li><b>Circularly polarized (CP) / dual-polarized</b> antennas → the capsule keeps rotating, so CP avoids polarization mismatch.</li>\n<li><b>MIMO</b> capsule antennas → higher data rate and diversity (tested in minced meat).</li>\n</ul>\n<p>Wanted properties: <b>omnidirectional pattern</b>, wide bandwidth, small size, CP, biocompatible shell (PEEK ε_r 3.2).</p>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\nP[\"Polarization: direction the E-field points as the wave travels\"] --> L[\"Linear: E along one line (vertical / horizontal)\"]\nP --> C[\"Circular: E rotates, equal amplitudes, 90° phase (RHCP / LHCP)\"]\nP --> E[\"Elliptical: E rotates, unequal amplitudes (general case)\"]\nC --> B[\"Best for body-centric links: no orientation mismatch, beats multipath\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Polarization, explained like you have 2 minutes</h3>\n<ul>\n<li><b>Definition:</b> the orientation of the <b>electric field vector</b> of the radiated wave, traced over time at a fixed point.</li>\n<li><b>Types:</b> linear (vertical, horizontal) · circular (RHCP, LHCP) · elliptical. Linear and circular are special cases of elliptical.</li>\n<li><b>Axial ratio</b> <code>AR = |E_major| / |E_minor|</code>: AR = 1 (0 dB) perfect circular, AR = ∞ linear. Counted as <b>CP when AR ≤ 3 dB</b>.</li>\n<li><b>Polarization loss factor</b> <code>PLF = |cos ψ|²</code> (ψ = angle between polarizations): linear at 90° to linear → total loss; linear ↔ circular → <b>3 dB</b> loss; RHCP ↔ LHCP → huge loss.</li>\n<li><b>For body-centric links choose circular:</b> the body moves and capsules rotate, so a linear link can line up at 90° and drop out; CP doesn't care about rotation, reduces multipath/fading, and many implant papers in the slides are CP (915 MHz ISM CP, RIS loop CP at 920 MHz, CP capsule antennas).</li>\n<li>On-body surface links: field normal to the body (vertical to skin) creeps along the surface better than tangential; still CP wins whenever orientation is random.</li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Short notes: defibrillators and cochlear implants</h3>\n<div class=\"tbl\"><table>\n<tr><th></th><th>Defibrillator (ICD)</th><th>Cochlear implant</th></tr>\n<tr><td>What</td><td>delivers an electric shock/current to the heart to restore a normal rhythm</td><td>electronic device that gives a sense of sound to people with severe inner-ear (sensorineural) hearing loss</td></tr>\n<tr><td>When used</td><td>sudden cardiac arrest, ventricular fibrillation/tachycardia</td><td>when hearing aids don't help (damaged hair cells)</td></tr>\n<tr><td>Parts</td><td>pulse generator (battery + capacitor + circuitry) under the collarbone skin; leads into the heart; senses rhythm continuously</td><td>external: microphone + speech processor + transmitter coil · internal: receiver/stimulator + electrode array in the cochlea</td></tr>\n<tr><td>How it works</td><td>detects a dangerous rhythm → low-energy pacing or high-energy shock → heart resets to normal beat</td><td>sound → processed into codes → sent through skin by an <b>inductive link</b> (data + power) → electrodes stimulate the auditory nerve directly</td></tr>\n<tr><td>Wireless bit</td><td>MICS 402–405 MHz telemetry for remote monitoring/programming</td><td>transcutaneous inductive coupling (a few MHz), no internal battery</td></tr>\n<tr><td>External vs implanted</td><td>AED = external (public places) · ICD = implanted</td><td>always partly external + partly implanted</td></tr>\n</table></div>"
     }
    ]
   },
@@ -640,6 +729,23 @@
        "source": "SABA 7 · slide 14"
       }
      ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Tissue loading: the three numericals</h3>\n<div class=\"tbl\"><table>\n<tr><th>What happens</th><th>Formula</th><th>Why</th></tr>\n<tr><td>Resonance shifts down</td><td><code>f_new = f₀ / √ε_eff</code> (ε_eff in free space = 1)</td><td>resonant length fixed; wave slows by √ε → same length now = longer electrical length</td></tr>\n<tr><td>Guided wavelength</td><td><code>λ_g = λ₀ / √ε_r</code>, <code>λ₀ = c / f</code></td><td>why high-ε tissue/substrate shrinks the antenna</td></tr>\n<tr><td>Patch length</td><td><code>L ≈ c / (2 f √ε_eff)</code></td><td>half-wave patch</td></tr>\n<tr><td>Efficiency with body loss</td><td><code>η_body = η_free × 10^(−L_dB/10)</code></td><td>a loss of L dB keeps only 10^(−L/10) of the power</td></tr>\n<tr><td>Efficiency in dB</td><td><code>η(dB) = 10 log₁₀ η</code></td><td>implant efficiency is often quoted like −30 dB</td></tr>\n</table></div>\n<p><b>Worked example (practice numbers):</b> a 5.8 GHz antenna, ε_eff rises 1 → 4: <code>f = 5.8 / √4 = 2.9 GHz</code>. Free-space efficiency 80%, body loss 3 dB: <code>η = 0.8 × 10^(−0.3) = 0.8 × 0.501 ≈ 40%</code>.</p>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Matching: Γ, return loss, VSWR, S11</h3>\n<div class=\"tbl\"><table>\n<tr><th>Quantity</th><th>Formula</th></tr>\n<tr><td>Reflection coefficient</td><td><code>Γ = (Z_L − Z₀) / (Z_L + Z₀)</code>, 0 ≤ |Γ| ≤ 1</td></tr>\n<tr><td>Return loss (positive dB)</td><td><code>RL = −20 log₁₀ |Γ|</code></td></tr>\n<tr><td>S11 (negative dB)</td><td><code>S11 = 20 log₁₀ |Γ| = −RL</code></td></tr>\n<tr><td>VSWR</td><td><code>VSWR = (1 + |Γ|) / (1 − |Γ|)</code></td></tr>\n<tr><td>Power reflected / accepted</td><td><code>|Γ|²</code> reflected · <code>1 − |Γ|²</code> accepted</td></tr>\n<tr><td>Mismatch loss</td><td><code>ML = −10 log₁₀ (1 − |Γ|²)</code></td></tr>\n<tr><td>Fractional bandwidth</td><td><code>FBW = (f_H − f_L) / f_c × 100%</code> (edges at S11 = −10 dB)</td></tr>\n</table></div>\n<p><b>Practice:</b> |Γ| = 0.1 → RL = −20 log 0.1 = <b>20 dB</b>, VSWR = 1.1/0.9 ≈ 1.22, 99% power accepted. Benchmark: S11 ≤ −10 dB ⇔ |Γ| ≤ 0.316 ⇔ VSWR ≤ 1.92 ⇔ ≥ 90% accepted.</p>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "return loss is <b>positive</b> (RL = −20 log|Γ|), S11 is <b>negative</b> (20 log|Γ|). Same number, opposite sign. And use <b>20</b> log for Γ (voltage ratio), <b>10</b> log for power ratios like efficiency."
+    },
+    {
+     "type": "html",
+     "html": "<h3>Why in-body matching is harder than free space</h3>\n<ul>\n<li>Tissue has <b>high ε_r</b> (≈ 40–55) and <b>high σ</b> → antenna impedance becomes lossy and very different from 50 Ω; free-space design detunes the moment it is implanted.</li>\n<li>Tissue properties <b>vary</b>: between people, organs (skin vs fat vs muscle), depth, frequency, and even with hydration/temperature → the match moves.</li>\n<li>The antenna is <b>electrically tiny</b> (size ≪ λ) → tiny radiation resistance, large reactance, very <b>high Q, narrow bandwidth</b> → a small shift kills the match.</li>\n<li>No room for a matching network inside the implant; nearby <b>battery/PCB metal</b> detunes further.</li>\n<li>Can't tune after surgery → design with <b>wide bandwidth</b> (merged resonances), a <b>biocompatible superstrate</b> that isolates from tissue, and test in realistic phantoms.</li>\n</ul>"
     }
    ]
   },
@@ -688,6 +794,27 @@
      "type": "trap",
      "label": "Don't get cooked",
      "html": "1.6 W/kg goes with <b>1 g</b> (US); 2 W/kg goes with <b>10 g</b> (EU). Mixing them is the classic L."
+    },
+    {
+     "type": "html",
+     "html": "<h3>SAR: the three ways to write it</h3>\n<div class=\"tbl\"><table>\n<tr><th>Form</th><th>Formula</th><th>Use it when</th></tr>\n<tr><td>Field form (point)</td><td><code>SAR = σ|E|² / ρ</code></td><td>you know E inside tissue (σ in S/m, ρ in kg/m³, E as RMS V/m)</td></tr>\n<tr><td>Averaged form</td><td><code>SAR = (1/V) ∫ σ(r)|E(r)|² / ρ(r) dr</code></td><td>quoting 1 g or 10 g averages</td></tr>\n<tr><td>Energy form</td><td><code>SAR = d/dt (dW/dm) = d/dt (dW / ρ dV)</code></td><td>definition question</td></tr>\n<tr><td>Thermal form</td><td><code>SAR = c · ΔT/Δt</code> (at t → 0)</td><td>you have a temperature-rise curve (c = specific heat, J/kg·°C)</td></tr>\n<tr><td>Max safe input power</td><td><code>Pmax = SAR_limit / SAR(at 1 W)</code></td><td>implant safety numerical</td></tr>\n</table></div>\n<p><b>Define it in one line:</b> SAR is the rate at which RF energy is absorbed per unit mass of tissue, in W/kg, averaged over 1 g or 10 g.</p>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>The two graphs they love asking you to draw</h3>\n<figure class=\"graph\"><svg viewBox=\"0 0 520 250\" role=\"img\" aria-label=\"Temperature versus time under RF exposure\">\n<line x1=\"40\" y1=\"200\" x2=\"500\" y2=\"200\" style=\"stroke:var(--fg)\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"30\" style=\"stroke:var(--fg)\" stroke-width=\"1.5\"/>\n<line x1=\"320\" y1=\"30\" x2=\"320\" y2=\"200\" style=\"stroke:var(--muted)\" stroke-dasharray=\"4 4\"/>\n<line x1=\"40\" y1=\"200\" x2=\"110\" y2=\"60\" style=\"stroke:var(--key)\" stroke-dasharray=\"5 4\" stroke-width=\"1.5\"/>\n<polyline points=\"40,200.0 50,181.4 60,165.2 70,151.2 80,139.1 90,128.5 100,119.4 110,111.5 120,104.6 130,98.7 140,93.6 150,89.1 160,85.2 170,81.9 180,78.9 190,76.4 200,74.2 210,72.3 220,70.7 230,69.3 240,68.0 250,67.0 260,66.0 270,65.2 280,64.5 290,63.9 300,63.4 310,63.0 320,62.6\" fill=\"none\" style=\"stroke:var(--accent)\" stroke-width=\"3\"/>\n<polyline points=\"320,62.6 330,83.7 340,101.5 350,116.6 360,129.4 370,140.3 380,149.4 390,157.2 400,163.8 410,169.3 420,174.0 430,178.0 440,181.4 450,184.3 460,186.7 470,188.7 480,190.5\" fill=\"none\" style=\"stroke:var(--accent)\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/>\n<text x=\"270\" y=\"225\" font-size=\"13\" style=\"fill:var(--fg)\" text-anchor=\"middle\">time t →</text>\n<text x=\"14\" y=\"120\" font-size=\"13\" style=\"fill:var(--fg)\" transform=\"rotate(-90 14 120)\" text-anchor=\"middle\">ΔT (°C) →</text>\n<text x=\"50\" y=\"42\" font-size=\"12\" style=\"fill:var(--key)\">initial slope = SAR / c</text>\n<text x=\"130\" y=\"122\" font-size=\"11.5\" style=\"fill:var(--accent)\">plateau: blood flow removes heat</text>\n<text x=\"326\" y=\"44\" font-size=\"12\" style=\"fill:var(--muted)\">RF switched off → cools</text>\n<text x=\"44\" y=\"216\" font-size=\"11\" style=\"fill:var(--muted)\">exposure ON</text>\n</svg><figcaption>Temperature vs time: rises fast at first, then flattens to a plateau; drops after exposure stops.</figcaption></figure>\n<figure class=\"graph\"><svg viewBox=\"0 0 520 250\" role=\"img\" aria-label=\"SAR versus distance into the head\">\n<line x1=\"50\" y1=\"200\" x2=\"500\" y2=\"200\" style=\"stroke:var(--fg)\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"30\" style=\"stroke:var(--fg)\" stroke-width=\"1.5\"/>\n<polyline points=\"50,50.0 60,63.0 70,74.9 80,85.8 90,95.7 100,104.8 110,113.1 120,120.6 130,127.5 140,133.8 150,139.6 160,144.8 170,149.6 180,154.0 190,158.0 200,161.6 210,165.0 220,168.0 230,170.8 240,173.3 250,175.7 260,177.8 270,179.7 280,181.5 290,183.1 300,184.5 310,185.9 320,187.1 330,188.2 340,189.3 350,190.2 360,191.0 370,191.8 380,192.5 390,193.2 400,193.8 410,194.3 420,194.8 430,195.3 440,195.7 450,196.0 460,196.4 470,196.7 480,197.0 490,197.3\" fill=\"none\" style=\"stroke:var(--key)\" stroke-width=\"3\"/>\n<polyline points=\"50,50.0 60,79.9 70,103.8 80,123.0 90,138.3 100,150.6 110,160.5 120,168.3 130,174.6 140,179.7 150,183.7 160,187.0 170,189.6 180,191.7 190,193.3 200,194.6 210,195.7 220,196.6 230,197.3 240,197.8 250,198.2 260,198.6 270,198.9 280,199.1 290,199.3 300,199.4 310,199.5 320,199.6 330,199.7 340,199.8 350,199.8 360,199.8 370,199.9 380,199.9 390,199.9 400,199.9 410,199.9 420,200.0 430,200.0 440,200.0 450,200.0 460,200.0 470,200.0 480,200.0 490,200.0\" fill=\"none\" style=\"stroke:var(--accent)\" stroke-width=\"3\"/>\n<text x=\"275\" y=\"225\" font-size=\"13\" style=\"fill:var(--fg)\" text-anchor=\"middle\">distance from antenna / depth into head →</text>\n<text x=\"20\" y=\"120\" font-size=\"13\" style=\"fill:var(--fg)\" transform=\"rotate(-90 20 120)\" text-anchor=\"middle\">SAR (W/kg) →</text>\n<text x=\"110\" y=\"70\" font-size=\"12\" style=\"fill:var(--accent)\">higher f: hotter at skin, dies faster</text>\n<text x=\"230\" y=\"140\" font-size=\"12\" style=\"fill:var(--key)\">lower f: goes deeper</text>\n<text x=\"56\" y=\"44\" font-size=\"11\" style=\"fill:var(--muted)\">peak at skin surface</text>\n</svg><figcaption>SAR vs distance: maximum at the surface, then decays roughly exponentially (E-field ∝ e^(−d/δ), SAR ∝ e^(−2d/δ)).</figcaption></figure>\n<ul>\n<li><b>Temperature vs time:</b> at switch-on there is no time for heat to flow away, so the slope is pure SAR: <code>dT/dt = SAR / c</code>. Later, blood perfusion and conduction remove heat → curve bends and settles at a <b>steady-state rise</b>. Switch off → exponential cooling. Shape = <code>ΔT(t) = ΔT_ss (1 − e^(−t/τ))</code>.</li>\n<li><b>SAR vs distance:</b> highest at the skin/ear closest to the antenna, then falls off fast because tissue is lossy (field decays with skin depth δ). Moving the phone a bit away from the head also drops SAR sharply (near field ∝ high powers of 1/d).</li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>How frequency changes SAR</h3>\n<ul>\n<li>Tissue conductivity <b>σ rises with frequency</b> → more absorption per V/m → SAR ↑ (SAR ∝ σ).</li>\n<li>Penetration (skin) depth <b>falls</b> with frequency: <code>δ ≈ 1/√(π f μ σ)</code>. So higher f dumps energy in a thinner surface layer → <b>higher peak/local SAR near the skin</b>, less deep heating.</li>\n<li>Lower f (e.g. MICS 402 MHz) → goes deeper, spreads energy over more mass → lower peak SAR but deeper heating. Very low f (&lt; ~100 MHz) → little absorption; whole-body resonance in adults ≈ 70–100 MHz.</li>\n<li>Slide fact: at 13.56 MHz the coil SAR was tiny; general rule from the slides: <b>higher frequency → higher SAR</b>.</li>\n</ul>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\nR[\"Reduce SAR, keep the link alive\"] --> A[\"Antenna side\"]\nR --> P[\"Power side\"]\nR --> G[\"Geometry side\"]\nA --> A1[\"Reflector / EBG / metasurface / ground plane behind antenna → radiate away from body\"]\nA --> A2[\"Higher efficiency + gain toward receiver → same link with less power\"]\nA --> A3[\"Circular polarization + wide BW → no detuning loss to compensate\"]\nP --> P1[\"Adaptive power control: only as much Pt as link margin needs\"]\nP --> P2[\"Low duty cycle / burst transmission\"]\nP --> P3[\"Better receiver sensitivity, diversity / MIMO, coding gain\"]\nG --> G1[\"Increase spacing from tissue / superstrate layer\"]\nG --> G2[\"Spread current over larger area (no hot spots)\"]\nG --> G3[\"Pick a lower SAR band where possible\"]"
+    },
+    {
+     "type": "think",
+     "label": "How to write the SAR-reduction answer",
+     "html": "every SAR-reduction answer is the same move: <b>stop wasting power into the body</b>. Either point the energy away (reflector/EBG/ground), need less energy (better antenna gain, receiver sensitivity, MIMO/diversity, coding), or send it less often (duty cycle, power control). Then add one line: \"link margin still &gt; 0 dB (ideally &gt; 20 dB)\". That's how you say \"maintain link performance\"."
     }
    ]
   },
@@ -727,6 +854,15 @@
        "source": "SABA 7 · slide 56"
       }
      ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Received power and \"does the link survive?\"</h3>\n<div class=\"tbl\"><table>\n<tr><th>Quantity</th><th>Formula</th></tr>\n<tr><td>Wavelength</td><td><code>λ = c / f</code>, c = 3 × 10⁸ m/s</td></tr>\n<tr><td>FSPL (dB)</td><td><code>FSPL = 20 log₁₀(4πd / λ)</code></td></tr>\n<tr><td>FSPL shortcut (d in m, f in MHz)</td><td><code>FSPL = 20 log d + 20 log f − 27.55</code></td></tr>\n<tr><td>FSPL shortcut (d in km, f in MHz)</td><td><code>FSPL = 20 log d + 20 log f + 32.44</code></td></tr>\n<tr><td>Friis (linear)</td><td><code>P_r = P_t G_t G_r (λ / 4πd)²</code></td></tr>\n<tr><td>Received power (dB)</td><td><code>P_r = P_t + G_t + G_r − FSPL − L_body − L_other</code></td></tr>\n<tr><td>EIRP</td><td><code>EIRP = P_t + G_t</code> (dBm)</td></tr>\n<tr><td>Link margin vs sensitivity</td><td><code>LM = P_r − S_rx</code> → LM &gt; 0 sustain, &lt; 0 fail</td></tr>\n<tr><td>dBm ↔ mW</td><td><code>P(dBm) = 10 log₁₀(P / 1 mW)</code>; 25 µW = −16 dBm; 1 W = 30 dBm</td></tr>\n<tr><td>Thermal noise</td><td><code>N = kTB</code>, kT₀ = −174 dBm/Hz at 290 K</td></tr>\n</table></div>\n<p><b>Practice run (different numbers):</b> wearable at 915 MHz, Pt = 2 dBm, Gt = −2 dBi, Gr = 2 dBi, d = 2 m, body loss 6 dB, receiver sensitivity −90 dBm.</p>\n<ol>\n<li>λ = 3×10⁸ / 915×10⁶ = 0.328 m</li>\n<li>FSPL = 20 log(4π·2 / 0.328) = 20 log(76.7) ≈ <b>37.7 dB</b></li>\n<li>Pr = 2 − 2 + 2 − 37.7 − 6 ≈ <b>−41.7 dBm</b></li>\n<li>LM = −41.7 − (−90) = <b>48.3 dB &gt; 0 → link sustains</b> (and beats the 20 dB \"reliable\" bar)</li>\n</ol>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "add the antenna gains even when they're <b>negative</b> (a −3 dBi gain subtracts 3 dB). Body loss is <b>subtracted</b>. Sensitivity is a negative dBm number; link sustains if Pr is <b>less negative</b> than it. Also: dBi + dBm + dB mix fine; never add raw mW to dB."
     }
    ]
   },
@@ -792,6 +928,43 @@
    ]
   },
   {
+   "id": "fx",
+   "meta": "Every formula from SABA 1, 2, 7 + what numericals need",
+   "title": "Formula vault: every equation in one place",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Formula mindset",
+     "html": "numericals in this subject are 2–5 marks of pure free aura. They're always one formula + a log. Learn the <b>logs</b>: 10 log for power ratios, 20 log for voltage/field ratios. Write the formula first, plug numbers second, unit at the end. Examiner sees the formula = method marks even if your calculator betrays you."
+    },
+    {
+     "type": "html",
+     "html": "<h3>Antenna + matching</h3>\n<div class=\"tbl\"><table>\n<tr><th>Name</th><th>Formula</th></tr>\n<tr><td>Wavelength</td><td><code>λ₀ = c / f</code> · in a medium <code>λ_g = λ₀ / √ε_r</code></td></tr>\n<tr><td>Detuned resonance</td><td><code>f_new = f₀ / √ε_eff</code></td></tr>\n<tr><td>Half-wave patch length</td><td><code>L ≈ c / (2f√ε_eff)</code></td></tr>\n<tr><td>PIFA (shorted, quarter-wave)</td><td><code>L + W ≈ λ / 4</code></td></tr>\n<tr><td>Reflection coefficient</td><td><code>Γ = (Z_L − Z₀) / (Z_L + Z₀)</code></td></tr>\n<tr><td>Return loss / S11</td><td><code>RL = −20 log|Γ|</code> · <code>S11 = 20 log|Γ|</code></td></tr>\n<tr><td>VSWR</td><td><code>(1 + |Γ|) / (1 − |Γ|)</code></td></tr>\n<tr><td>Mismatch loss</td><td><code>−10 log(1 − |Γ|²)</code></td></tr>\n<tr><td>Fractional bandwidth</td><td><code>(f_H − f_L) / f_c × 100%</code></td></tr>\n<tr><td>Gain</td><td><code>G = η · D</code> · in dB <code>G(dBi) = 10 log η + D(dBi)</code></td></tr>\n<tr><td>Efficiency with body loss</td><td><code>η_body = η_free × 10^(−L/10)</code></td></tr>\n<tr><td>Axial ratio</td><td><code>AR = E_major / E_minor</code>, CP if AR ≤ 3 dB</td></tr>\n<tr><td>Polarization loss</td><td><code>PLF = cos²ψ</code>; linear ↔ CP = 3 dB</td></tr>\n<tr><td>Far-field distance</td><td><code>r &gt; 2D² / λ</code> · reactive near field ≈ <code>λ / 2π</code></td></tr>\n</table></div>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Safety (SAR + heating)</h3>\n<div class=\"tbl\"><table>\n<tr><th>Name</th><th>Formula / number</th></tr>\n<tr><td>SAR (point)</td><td><code>σ|E|² / ρ</code> W/kg</td></tr>\n<tr><td>SAR (averaged)</td><td><code>(1/V) ∫ σ(r)|E(r)|² / ρ(r) dr</code></td></tr>\n<tr><td>SAR (definition)</td><td><code>d/dt (dW/dm) = d/dt (dW / ρdV)</code></td></tr>\n<tr><td>SAR (thermal)</td><td><code>c · dT/dt</code> at switch-on</td></tr>\n<tr><td>Max input power</td><td><code>P_max = SAR_limit / SAR(1 W)</code></td></tr>\n<tr><td>Skin depth</td><td><code>δ ≈ 1 / √(πfμσ)</code></td></tr>\n<tr><td>Limits</td><td>US/India 1.6 W/kg (1 g) · EU 2 W/kg (10 g) · implant Pt ≤ 25 µW (−16 dBm)</td></tr>\n<tr><td>Heating</td><td>60–80 mW/cm² → +4–7 °C · 40 → +2–3 °C · 10 mW/cm² → ≤ 1 °C allowed</td></tr>\n</table></div>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Link budget</h3>\n<div class=\"tbl\"><table>\n<tr><th>Name</th><th>Formula</th></tr>\n<tr><td>FSPL</td><td><code>20 log(4πd / λ)</code> = <code>20 log d(m) + 20 log f(MHz) − 27.55</code></td></tr>\n<tr><td>Friis</td><td><code>P_r = P_t G_t G_r (λ / 4πd)²</code></td></tr>\n<tr><td>Received power</td><td><code>P_r = P_t + G_t + G_r − FSPL − L_body</code></td></tr>\n<tr><td>EIRP</td><td><code>P_t + G_t</code></td></tr>\n<tr><td>Available power</td><td><code>A_p = P_t + G_t + G_r − L_f</code></td></tr>\n<tr><td>Required power</td><td><code>R_p = E_b/N₀ + kT₀ + 10 log B_r</code> (kT₀ = −174 dBm/Hz)</td></tr>\n<tr><td>Link margin</td><td><code>LM = A_p − R_p</code> = <code>CNR_link − CNR_req</code> = <code>P_r − sensitivity</code></td></tr>\n<tr><td>CNR link</td><td><code>P_t + G_t + G_r − L_f − N₀</code></td></tr>\n<tr><td>CNR required</td><td><code>E_b/N₀ + 10 log B_r − G_c + G_d</code></td></tr>\n<tr><td>Noise density</td><td><code>N₀ = 10 log k + 10 log T_i</code>, <code>T_i = T₀(NF − 1)</code></td></tr>\n<tr><td>Thermal noise</td><td><code>N = kTB</code></td></tr>\n<tr><td>Rules</td><td>LM &gt; 0 dB works · &gt; 20 dB reliable · E_b/N₀ = 9.6 dB (BPSK, BER 10⁻⁵)</td></tr>\n<tr><td>Capacity</td><td><code>C = B log₂(1 + SNR)</code> · MIMO ≈ <code>min(N_t,N_r) · B log₂(1+SNR)</code> · massive MIMO downlink ∝ log₂ m</td></tr>\n<tr><td>dBm</td><td><code>10 log(P / 1 mW)</code></td></tr>\n</table></div>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Power transfer</h3>\n<div class=\"tbl\"><table>\n<tr><th>Name</th><th>Formula</th></tr>\n<tr><td>LC resonance</td><td><code>f₀ = 1 / 2π√(LC)</code></td></tr>\n<tr><td>Quality factor</td><td><code>Q = ωL / R</code></td></tr>\n<tr><td>Coupling</td><td><code>k = M / √(L₁L₂)</code></td></tr>\n<tr><td>Max link efficiency</td><td><code>η = k²Q₁Q₂ / (1 + √(1 + k²Q₁Q₂))²</code></td></tr>\n<tr><td>Rectifier efficiency</td><td><code>η = P_DC / P_RF = V_DC² / (R_L P_RF)</code></td></tr>\n<tr><td>Near-field coupling</td><td>d &lt; λ/10 · SCMR 1–2 m</td></tr>\n<tr><td>Data rates (downlink)</td><td>BASK ≈ 10% of carrier · BFSK up to 67% · PPSK ≈ 10%</td></tr>\n</table></div>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Sensors</h3>\n<div class=\"tbl\"><table>\n<tr><th>Name</th><th>Formula</th></tr>\n<tr><td>Nernst (potentiometric)</td><td><code>E = E⁰ − (RT / nF) ln Q</code> → ≈ 59.16/n mV per decade at 25 °C</td></tr>\n<tr><td>Amperometric</td><td>current ∝ analyte concentration (Clark O₂ electrode)</td></tr>\n<tr><td>Piezoelectric (mass)</td><td>added mass → resonant frequency drops (Sauerbrey: Δf ∝ −Δm)</td></tr>\n<tr><td>SpO₂</td><td><code>HbO₂ / (HbO₂ + Hb) × 100%</code></td></tr>\n<tr><td>Ratio of ratios</td><td><code>R = (AC/DC)_red / (AC/DC)_IR</code>, <code>SpO₂ ≈ 110 − 25R</code></td></tr>\n<tr><td>Beer–Lambert</td><td><code>A = ε c l</code></td></tr>\n</table></div>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "the classic slip in this paper: using 10 log where 20 log belongs. <b>Γ, E, V → 20 log</b>. <b>Power, efficiency, gain ratio → 10 log</b>. And √ε in the detuning formula, not ε."
+    }
+   ]
+  },
+  {
    "id": "last",
    "meta": "Final revision · 30 min",
    "title": "Last hour: the cheat codes (legal ones)",
@@ -804,6 +977,10 @@
      "type": "think",
      "label": "How to farm 10 marks of aura",
      "html": "definition (1 line) → <b>why</b> it matters (size / power / safety) → diagram or flowchart → numbers (bands, limits, εr) → pros/cons → one real example from the slides."
+    },
+    {
+     "type": "html",
+     "html": "<h3>More question shapes to be ready for</h3>\n<ol>\n<li>Define SAR; draw temperature vs time and SAR vs distance; techniques to reduce SAR; effect of frequency.</li>\n<li>Polarization: definition, types, best one for body-centric links; why in-body matching is hard.</li>\n<li>Numericals: detuned resonance (√ε), efficiency with body loss (10^(−L/10)), return loss from Γ, FSPL + received power + link sustain/fail.</li>\n<li>Pulse oximetry principle + block diagram; classify sensors by interaction with the body.</li>\n<li>Ingestible vs implantable; capsule endoscopy antennas; defibrillator and cochlear implant notes.</li>\n<li>Wearable vs implantable comparison; miniaturization techniques; biocompatible materials.</li>\n<li>MIMO in BAN; 5G wearables: scope, advantages, challenges.</li>\n<li>Biosensor block diagram; EEG and EMG.</li>\n<li>Link margin; wireless charging techniques; rectenna block diagram; how to raise power-transfer efficiency.</li>\n</ol>"
     }
    ]
   }
@@ -822,12 +999,12 @@
   {
    "id": "a3",
    "name": "SABA1 · IoT + smart healthcare",
-   "h": 1
+   "h": 0.75
   },
   {
    "id": "a4",
    "name": "SABA1 · Antennas for IoT",
-   "h": 1
+   "h": 0.75
   },
   {
    "id": "b1",
@@ -837,7 +1014,7 @@
   {
    "id": "b2",
    "name": "SABA2 · Biosensors",
-   "h": 1.5
+   "h": 1.0
   },
   {
    "id": "b3",
@@ -875,6 +1052,11 @@
    "h": 1
   },
   {
+   "id": "fx",
+   "name": "Formula vault + numericals",
+   "h": 1
+  },
+  {
    "id": "last",
    "name": "Last hour revision",
    "h": 0.5
@@ -894,7 +1076,8 @@
   "c3": "SAR is how fast your body is microwaving itself, in W/kg. US says 1.6 over 1 g, EU says 2 over 10 g, India said 'we'll take the strict one' in 2012. The exam move: simulate at 1 W, divide the limit by the SAR. One division. If you drop marks here, that's a personal choice.",
   "c4": "Link budget is literally a bank statement for your signal. Income: Pt + gains. Expenses: path loss + noise. If you end with more than you need, you're rich (margin > 0). Over 20 dB and you're generational wealth. Under 0 and the doctor gets nothing. Broke behaviour.",
   "c5": "Batteries are basically metal bricks, and metal next to an antenna is a toxic relationship: it detunes. Engineers fix it by cutting slots in the ground plane like a breakup haircut. Then the 9-step design flow, which is the cleanest 10-mark answer in this entire subject. Draw it and flex.",
-  "last": "Final boss. Formulas, bands, limits. Lock in, walk in with aura, walk out with a W. Anyone who skipped this half hour is already cooked; you're not anyone."
+  "last": "Final boss. Formulas, bands, limits. Lock in, walk in with aura, walk out with a W. Anyone who skipped this half hour is already cooked; you're not anyone.",
+  "fx": "Formula vault. Every equation from the slides plus the ones the numericals need. Screenshot-worthy. Read it twice, then write each formula from memory once. That's it, that's the arc."
  },
  "FC": [
   [
@@ -1391,6 +1574,186 @@
    "c5",
    "BMI antenna placement?",
    "Below the bone, above the dura, in a 7-layer head model."
+  ],
+  [
+   "c3",
+   "Temperature vs time under RF exposure: shape?",
+   "Rises with initial slope SAR/c, then bends to a steady-state plateau (blood flow + conduction remove heat). After switch-off it decays exponentially."
+  ],
+  [
+   "c3",
+   "SAR vs distance from the antenna?",
+   "Peak at the skin surface nearest the antenna, then decays roughly exponentially with depth (SAR ∝ e^(−2d/δ)). Moving the source away drops SAR sharply."
+  ],
+  [
+   "c3",
+   "How does frequency affect SAR?",
+   "Higher f → σ rises and skin depth shrinks → energy dumped in a thin surface layer → higher peak SAR near skin. Lower f penetrates deeper with lower peak SAR."
+  ],
+  [
+   "c3",
+   "5 ways to reduce SAR but keep the link?",
+   "Reflector/EBG/ground behind antenna · higher antenna efficiency/gain · adaptive power control + low duty cycle · better receiver sensitivity, MIMO/diversity, coding · more spacing / superstrate, spread current (no hot spots)."
+  ],
+  [
+   "c3",
+   "SAR thermal form?",
+   "SAR = c · dT/dt at switch-on (c = specific heat)."
+  ],
+  [
+   "c2",
+   "Detuned resonant frequency formula?",
+   "f_new = f₀ / √ε_eff."
+  ],
+  [
+   "c2",
+   "Efficiency after L dB body loss?",
+   "η_body = η_free × 10^(−L/10)."
+  ],
+  [
+   "c2",
+   "Return loss from Γ?",
+   "RL = −20 log₁₀|Γ| (positive dB). S11 = 20 log|Γ| (negative). VSWR = (1+|Γ|)/(1−|Γ|)."
+  ],
+  [
+   "c2",
+   "S11 = −10 dB means?",
+   "|Γ| ≈ 0.316, VSWR ≈ 1.92, about 90% of power accepted."
+  ],
+  [
+   "c2",
+   "Why is impedance matching harder in-body?",
+   "High ε_r and σ of tissue make the antenna lossy and shift its impedance; tissue varies by person/organ/depth; electrically tiny antenna has high Q and narrow BW; no room for a matching network; can't retune after surgery."
+  ],
+  [
+   "c1",
+   "Polarization definition?",
+   "Orientation of the E-field vector of a radiated wave traced over time at a fixed point."
+  ],
+  [
+   "c1",
+   "Types of polarization?",
+   "Linear (vertical/horizontal), circular (RHCP/LHCP), elliptical (the general case)."
+  ],
+  [
+   "c1",
+   "Best polarization for body-centric links and why?",
+   "Circular: body moves and capsules rotate, CP is insensitive to orientation and reduces multipath fading. CP if AR ≤ 3 dB."
+  ],
+  [
+   "c1",
+   "Linear ↔ circular polarization mismatch loss?",
+   "3 dB (PLF = cos²ψ in general)."
+  ],
+  [
+   "c1",
+   "Ingestible vs implantable: 4 differences?",
+   "Swallowed vs surgery · hours vs years · moving/rotating through changing GI tissue vs fixed in one tissue · conformal capsule antenna + high-rate video vs planar tiny antenna + low-rate vitals."
+  ],
+  [
+   "c1",
+   "Antennas for capsule endoscopy?",
+   "Conformal (inner/outer wall), helical/spiral, loop, meandered dipole, slot, UWB/wideband, circularly/dual polarized, MIMO; omnidirectional, PEEK shell."
+  ],
+  [
+   "c1",
+   "Defibrillator in one line?",
+   "Device that delivers an electric shock to the heart to restore normal rhythm in sudden cardiac arrest; ICD = implanted (generator + leads), AED = external."
+  ],
+  [
+   "c1",
+   "Cochlear implant in one line?",
+   "Gives sound to severe inner-ear hearing loss: mic + processor + transmitter coil outside, inductive link through skin, receiver + electrode array stimulates the auditory nerve."
+  ],
+  [
+   "a2",
+   "Wearable vs implantable antenna efficiency?",
+   "Wearable ≈ 30–70%, gain ~0 dBi. Implant often < 1%, gain −20 to −35 dBi."
+  ],
+  [
+   "a2",
+   "Miniaturization techniques (name 4)?",
+   "High-ε substrate, shorting pin, meander/spiral arms, slots in patch/ground, stacked layers, fractal, RIS/metamaterial loading."
+  ],
+  [
+   "a2",
+   "Role of biocompatible materials?",
+   "Protect body (no toxicity/rejection), protect antenna from fluids/shorting, buffer from lossy tissue (less detuning, lower SAR). Alumina, zirconia, PEEK, silicone, parylene."
+  ],
+  [
+   "a1",
+   "MIMO in BAN gives what?",
+   "Diversity gain (fights body-movement fading) + multiplexing gain (capacity ≈ min(Nt,Nr)·B log₂(1+SNR)). Needs isolation ≥ 15–20 dB and ECC < 0.5."
+  ],
+  [
+   "a1",
+   "Challenges of 5G wearable communication?",
+   "mmWave blockage/path loss, small flexible wideband MIMO antenna, body detuning/shadowing, SAR at high f, battery + heat, security/privacy, interference, cost."
+  ],
+  [
+   "b3",
+   "Pulse oximetry principle?",
+   "Red 660 nm and IR 940 nm light; Hb absorbs more red, HbO₂ more IR. Ratio R = (AC/DC)red / (AC/DC)IR → SpO₂ (≈ 110 − 25R)."
+  ],
+  [
+   "b3",
+   "Pulse oximeter block diagram?",
+   "MCU → LED driver → red + IR LEDs → tissue → photodiode → transimpedance amp → filters (AC/DC, ambient) → ADC → processor → display/wireless."
+  ],
+  [
+   "b3",
+   "Classify sensors by interaction with the body?",
+   "Non-invasive contact, non-contact, minimally invasive, invasive/implantable (also by measurand: physical, chemical, biological)."
+  ],
+  [
+   "b3",
+   "EEG vs EMG signal size + band?",
+   "EEG 10–100 µV, 0.5–100 Hz (δθαβγ). EMG 0.1–5 mV, 10–500 Hz."
+  ],
+  [
+   "b4",
+   "Wireless charging techniques for implants?",
+   "Inductive, resonant inductive/SCMR, midfield, far-field RF (rectenna), ultrasonic, capacitive, optical, energy harvesting."
+  ],
+  [
+   "b4",
+   "Rectenna block diagram?",
+   "Antenna → matching network → input (harmonic) filter → Schottky rectifier → DC-pass filter → load."
+  ],
+  [
+   "b4",
+   "Max inductive link efficiency?",
+   "η = k²Q₁Q₂ / (1 + √(1 + k²Q₁Q₂))², with k = M/√(L₁L₂), Q = ωL/R."
+  ],
+  [
+   "b4",
+   "How to boost PTE in tissue?",
+   "Raise k (alignment, coil size/geometry, ferrite), raise Q (Litz, high-Q resonators), resonant/SCMR, impedance matching + adaptive tuning, optimal frequency, relays/metamaterials, coatings."
+  ],
+  [
+   "c4",
+   "Link margin (definition)?",
+   "Extra power above what the receiver needs: LM = received/available power − required power (or sensitivity). > 0 dB works, > 20 dB reliable."
+  ],
+  [
+   "c4",
+   "Received power with body loss?",
+   "Pr = Pt + Gt + Gr − FSPL − L_body (all in dB/dBm)."
+  ],
+  [
+   "c4",
+   "FSPL shortcut?",
+   "FSPL = 20 log d(m) + 20 log f(MHz) − 27.55 dB."
+  ],
+  [
+   "fx",
+   "10 log or 20 log?",
+   "20 log for field/voltage ratios (Γ, E, V). 10 log for power ratios (efficiency, gain, power)."
+  ],
+  [
+   "fx",
+   "Friis equation?",
+   "Pr = Pt Gt Gr (λ/4πd)²."
   ]
  ],
  "QZ": [
@@ -2065,6 +2428,174 @@
    ],
    1,
    "Perfect electric conductor."
+  ],
+  [
+   "c2",
+   "An antenna at 6 GHz in free space sees ε_eff rise from 1 to 9. New resonance?",
+   [
+    "6 GHz",
+    "2 GHz",
+    "0.67 GHz",
+    "18 GHz"
+   ],
+   1,
+   "f = f₀/√ε_eff = 6/3 = 2 GHz."
+  ],
+  [
+   "c2",
+   "Free-space efficiency 60%, body loss 3 dB. New efficiency?",
+   [
+    "57%",
+    "30%",
+    "20%",
+    "45%"
+   ],
+   1,
+   "0.6 × 10^(−0.3) ≈ 0.6 × 0.5 = 30%."
+  ],
+  [
+   "c2",
+   "|Γ| = 0.5. Return loss?",
+   [
+    "3 dB",
+    "6 dB",
+    "10 dB",
+    "−6 dB"
+   ],
+   1,
+   "RL = −20 log 0.5 ≈ 6.02 dB (positive)."
+  ],
+  [
+   "c1",
+   "Which polarization is preferred for body-centric links?",
+   [
+    "Horizontal linear",
+    "Vertical linear",
+    "Circular",
+    "None matters"
+   ],
+   2,
+   "CP is insensitive to orientation as the body/capsule moves, and handles multipath."
+  ],
+  [
+   "c1",
+   "Loss between a linearly and a circularly polarized antenna?",
+   [
+    "0 dB",
+    "3 dB",
+    "6 dB",
+    "Infinite"
+   ],
+   1,
+   "Half the power couples → 3 dB."
+  ],
+  [
+   "c3",
+   "At switch-on, the slope of the temperature-vs-time curve equals…",
+   [
+    "SAR × c",
+    "SAR / c",
+    "σ/ρ",
+    "Zero"
+   ],
+   1,
+   "SAR = c·dT/dt before heat has time to diffuse → dT/dt = SAR/c."
+  ],
+  [
+   "c3",
+   "Raising frequency generally makes local SAR near the skin…",
+   [
+    "Lower",
+    "Higher",
+    "Unchanged",
+    "Zero"
+   ],
+   1,
+   "σ rises and skin depth shrinks, so energy concentrates near the surface."
+  ],
+  [
+   "c4",
+   "Pr = −60 dBm, receiver sensitivity −85 dBm. The link…",
+   [
+    "fails, LM = −25 dB",
+    "sustains, LM = 25 dB",
+    "sustains, LM = 145 dB",
+    "fails, LM = 0 dB"
+   ],
+   1,
+   "LM = −60 − (−85) = +25 dB > 0 → sustains."
+  ],
+  [
+   "c4",
+   "FSPL at 1 GHz over 10 m (≈)?",
+   [
+    "32 dB",
+    "52 dB",
+    "72 dB",
+    "92 dB"
+   ],
+   1,
+   "20 log 10 + 20 log 1000 − 27.55 = 20 + 60 − 27.55 ≈ 52.4 dB."
+  ],
+  [
+   "b4",
+   "In a rectenna, which part converts RF to DC?",
+   [
+    "Matching network",
+    "Schottky diode rectifier",
+    "DC-pass filter",
+    "Antenna"
+   ],
+   1,
+   "The Schottky diode rectifies; filters and matching support it."
+  ],
+  [
+   "b4",
+   "Inductive link efficiency mainly depends on…",
+   [
+    "k²Q₁Q₂",
+    "Only distance",
+    "Data rate",
+    "Battery size"
+   ],
+   0,
+   "η_max = k²Q₁Q₂ / (1+√(1+k²Q₁Q₂))²."
+  ],
+  [
+   "b3",
+   "Pulse oximeters use which two wavelengths?",
+   [
+    "450 and 550 nm",
+    "660 and 940 nm",
+    "1310 and 1550 nm",
+    "940 and 1550 nm"
+   ],
+   1,
+   "Red ~660 nm and IR ~940 nm."
+  ],
+  [
+   "b3",
+   "EEG electrode placement follows the…",
+   [
+    "12-lead system",
+    "International 10–20 system",
+    "Einthoven triangle",
+    "Clark system"
+   ],
+   1,
+   "10–20 system relates electrode position to cortex area."
+  ],
+  [
+   "a1",
+   "MIMO element isolation target in BAN designs?",
+   [
+    "> 3 dB",
+    "≥ 15–20 dB",
+    "exactly 0 dB",
+    "Not needed"
+   ],
+   1,
+   "Close elements couple; ≥ 15–20 dB isolation and ECC < 0.5 keep diversity useful."
   ]
  ],
  "WINS": [
