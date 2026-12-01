@@ -303,9 +303,27 @@ table.fx td:first-child{white-space:normal;min-width:180px}
 table.fx td:last-child{font-size:.92rem}
 @media (max-width:640px){.pyq-head,.pyq-jump,.pyq-body{padding-left:16px;padding-right:16px}.pyq-backdrop{padding:8px}.pyq-sheet{max-height:calc(100dvh - 16px)}}
 .pyq-ask{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0}
-table.fx{table-layout:fixed;width:100%}table.fx th:first-child{width:40%}
+table.fx{table-layout:fixed;width:100%}table.fx th:first-child{width:52%}
 @media (max-width:640px){.pyq-ans{padding:8px 10px}.pyq-ans td,.pyq-ans th{padding:7px 8px;font-size:.88rem}.pyq-head h2{font-size:1.25rem}}
 .fig-img{position:relative;display:block;width:100%;background:var(--bg)}
 .fig-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
 .fig-img.is-wait img,.fig-img.is-err img{opacity:0}
 .fig-wait{position:absolute;inset:0;display:grid;place-items:center;font:500 .8rem var(--f-mono);color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--line) 45%,transparent) 12px 13px)}
+
+/* KaTeX formulas: never break mid-equation; tall fractions get room; scroll sideways if a phone is too narrow */
+.math{white-space:nowrap}
+.math .katex{font-size:1.12em}
+.prose .math,.pyq-ans .math,.think .math,.trap .math{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:.25em 0}
+td .math{display:block;padding:.35em 0}
+td .math .katex{font-size:1.08em}
+.math-block{display:block;margin:6px 0;scrollbar-width:none;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.math-block .katex{font-size:1.2em}
+.math{scrollbar-width:none}.math::-webkit-scrollbar{display:none}
+@media (max-width:640px){
+  table.fx,table.fx tbody,table.fx tr,table.fx td,table.fx th{display:block;width:100%!important}
+  table.fx tr:first-child{display:none}
+  table.fx td:first-child{border-bottom:0;padding-bottom:0}
+  table.fx tr{border-bottom:1px solid var(--line)}
+}
+@media (max-width:640px){td .math .katex{font-size:.98em}.prose .math .katex{font-size:1.05em}}
+.math-block .katex-display{margin:0;text-align:left}.math-block .katex-display>.katex{text-align:left}

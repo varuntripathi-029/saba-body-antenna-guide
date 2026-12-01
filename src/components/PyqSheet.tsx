@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Pyq } from '../types';
+import { renderMath } from '../lib/math';
 
 interface Props {
   data: Pyq;
@@ -71,7 +72,7 @@ export default function PyqSheet({ data, open, onClose }: Props) {
                       <p className="pyq-ask">
                         <b>({String.fromCharCode(97 + i)})</b> {question} <span className="pyq-marks">[{marks}]</span>
                       </p>
-                      <div className="pyq-ans prose" dangerouslySetInnerHTML={{ __html: answer }} />
+                      <div className="pyq-ans prose" dangerouslySetInnerHTML={{ __html: renderMath(answer) }} />
                     </div>
                   ))}
                 </section>

@@ -9,6 +9,7 @@ import Figures from '../components/Figures';
 import Rail from '../components/Rail';
 import PyqSheet from '../components/PyqSheet';
 import C from '../lib/content';
+import { renderMath } from '../lib/math';
 import site from '@site';
 import type { Block, StageRef } from '../types';
 
@@ -50,17 +51,17 @@ function BlockView({ block, title }: { block: Block; title: string }) {
         style={{ ['--spotlight-card-surface' as string]: c.accentSoft, ['--spotlight-card-border' as string]: `${c.accent}40`, ['--spotlight-card-shadow' as string]: 'none' }}
       >
         <span className="box-label">{block.label}</span>
-        <div dangerouslySetInnerHTML={{ __html: block.html }} />
+        <div dangerouslySetInnerHTML={{ __html: renderMath(block.html) }} />
       </SpotlightCard>
     );
   if (block.type === 'trap')
     return (
       <div className="trap">
         <span className="box-label">{block.label}</span>
-        <div dangerouslySetInnerHTML={{ __html: block.html }} />
+        <div dangerouslySetInnerHTML={{ __html: renderMath(block.html) }} />
       </div>
     );
-  return <div className="prose" dangerouslySetInnerHTML={{ __html: block.html }} />;
+  return <div className="prose" dangerouslySetInnerHTML={{ __html: renderMath(block.html) }} />;
 }
 
 export default function Study({ done, setDone }: Props) {
