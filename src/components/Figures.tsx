@@ -5,60 +5,109 @@ import type { Figure } from '../types';
 const url = (src: string) => `${import.meta.env.BASE_URL}${src}`;
 
 /* Native loading="lazy" never fired for most slides here (they sit inside scroll-reveal wrappers),
- * leaving blank white frames. So we load them ourselves: immediately when near the viewport, and
- * otherwise through a slow background queue so every image is fetched even if the observer never fires. */
-const queue: (() => void)[] = [];
-let pumping = false;
+ * leaving blank white frames. So we load them ourselves:
+ *  - a slide near the viewport starts at once;
+ *  - the rest trickle in through a background queue, 2 at a time, so a slow connection isn't flooded
+ *    (flooding it stalled half the slides and the flowchart code);
+ *  - a download that hangs is retried. */
+type Job = { start: () => Promise<void>; started: boolean };
+const queue: Job[] = [];
+let active = 0;
+let bgReady = false;
+const SLOTS = 2;
 function pump() {
-  if (pumping) return;
-  pumping = true;
-  const next = () => {
+  if (!bgReady) return;
+  while (active < SLOTS) {
     const job = queue.shift();
-    if (!job) { pumping = false; return; }
-    job();
-    setTimeout(next, 150);
-  };
-  next();
+    if (!job) return;
+    if (job.started) continue;
+    active += 1;
+    job.start().finally(() => { active -= 1; pump(); });
+  }
 }
-let pageReady = document.readyState === 'complete';
-if (!pageReady) window.addEventListener('load', () => { pageReady = true; setTimeout(pump, 1200); }, { once: true });
+const armBg = () => setTimeout(() => { bgReady = true; pump(); }, 2500);
+if (document.readyState === 'complete') armBg();
+else window.addEventListener('load', armBg, { once: true });
 
 function SlideImg({ f }: { f: Figure }) {
   const ref = useRef<HTMLImageElement>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [state, setState] = useState<'wait' | 'ok' | 'err'>('wait');
+  const settle = useRef<(() => void) | null>(null);
   const tries = useRef(0);
+  const timer = useRef<number | undefined>(undefined);
+
+  const load = (bust: number) => {
+    window.clearTimeout(timer.current);
+    setSrc(bust ? `${url(f.src)}?r=${bust}` : url(f.src));
+    // if nothing arrives in 25 s, treat it as hung and retry
+    timer.current = window.setTimeout(() => retry(), 25000);
+  };
+  const retry = () => {
+    if (tries.current < 3) {
+      tries.current += 1;
+      load(tries.current);
+    } else {
+      setState('err');
+      settle.current?.();
+    }
+  };
 
   useEffect(() => {
-    let done = false;
-    const start = () => { if (!done) { done = true; setSrc(url(f.src)); } };
-    queue.push(start);
-    if (pageReady) setTimeout(pump, 1200);
+    let alive = true;
+    const job: Job = {
+      started: false,
+      start: () => {
+        job.started = true;
+        return new Promise<void>((res) => {
+          settle.current = res;
+          if (alive) load(0);
+          else res();
+        });
+      }
+    };
+    queue.push(job);
+    pump();
     const el = ref.current;
     let io: IntersectionObserver | undefined;
     if (el && 'IntersectionObserver' in window) {
-      io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && start(), { rootMargin: '1200px 0px' });
+      io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting) && !job.started) {
+          io?.disconnect();
+          job.start(); // visible: skip the queue
+        }
+      }, { rootMargin: '800px 0px' });
       io.observe(el);
     }
-    return () => { done = true; io?.disconnect(); const i = queue.indexOf(start); if (i >= 0) queue.splice(i, 1); };
+    return () => {
+      alive = false;
+      io?.disconnect();
+      window.clearTimeout(timer.current);
+      settle.current?.();
+      const i = queue.indexOf(job);
+      if (i >= 0) queue.splice(i, 1);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [f.src]);
 
+  const onLoad = () => {
+    window.clearTimeout(timer.current);
+    setState('ok');
+    settle.current?.();
+  };
   const onError = () => {
-    if (tries.current < 2) {
-      tries.current += 1;
-      setTimeout(() => setSrc(`${url(f.src)}?r=${tries.current}`), 800 * tries.current);
-    } else setState('err');
+    window.clearTimeout(timer.current);
+    window.setTimeout(retry, 1000);
   };
 
   return (
     <span className={`fig-img is-${state}`} style={{ aspectRatio: `${f.w} / ${f.h}` }}>
-      <img ref={ref} src={src ?? undefined} width={f.w} height={f.h} alt={f.caption} onLoad={() => setState('ok')} onError={onError} />
-      {state !== 'ok' && <span className="fig-wait">{state === 'err' ? 'Image failed to load. Tap to open it.' : 'Loading slide…'}</span>}
+      <img ref={ref} src={src ?? undefined} width={f.w} height={f.h} alt={f.caption} onLoad={onLoad} onError={onError} />
+      {state !== 'ok' && <span className="fig-wait">{state === 'err' ? 'Slide failed to load. Tap to try in the viewer.' : 'Loading slide…'}</span>}
     </span>
   );
 }
 
-/** Slide figures from the course PDFs. Click any one to open it in the zoom viewer. */
 export default function Figures({ items }: { items: Figure[] }) {
   const [open, setOpen] = useState<Figure | null>(null);
   return (
