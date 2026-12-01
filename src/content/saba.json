@@ -115,12 +115,52 @@
      "html": "<ul>\n<li><b>5G</b> = 5th generation global wireless standard after 1G–4G. Connects people <b>and</b> machines, objects, devices.</li>\n<li>Promises: multi-Gbps peak speed, <b>ultra-low latency</b>, reliability, massive capacity, uniform experience.</li>\n<li>Two key technical characteristics: <b>throughput</b> (data speed) and <b>latency</b> (delay).</li>\n<li>Key requirements: higher data rates · higher capacity with shorter latency · lower energy use · greater system efficiency.</li>\n<li>Designed for <b>forward compatibility</b> (supports future, unknown services). 4G and 5G will coexist into the 2030s.</li>\n</ul>"
     },
     {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba1-slide7.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "5G use cases and the performance each one needs",
+       "source": "SABA 1 · slide 7"
+      }
+     ]
+    },
+    {
      "type": "flow",
      "code": "flowchart TD\n  U[5G use cases] --> E[\"Enhanced mobile broadband<br>VR/AR, faster uniform data\"]\n  U --> C[\"Mission-critical<br>ultra-reliable low latency:<br>remote surgery, vehicles\"]\n  U --> I[\"Massive IoT<br>huge number of low-power sensors\"]"
     },
     {
      "type": "html",
-     "html": "<div class=\"tbl\"><table>\n<tr><th>Band</th><th>Frequency</th><th>Speed</th><th>Range / note</th></tr>\n<tr><td>Low-band</td><td>600–900 MHz</td><td>5–250 Mbps</td><td>Like 4G towers, wide coverage</td></tr>\n<tr><td>Mid-band</td><td>1.7–4.7 GHz</td><td>100–900 Mbps</td><td>Several km; <b>most widely deployed</b> (metros, 2020)</td></tr>\n<tr><td>High-band (mmWave)</td><td>24–47 GHz</td><td>Gbps</td><td>Short range, blocked by walls/people, needs <b>small cells</b>; stadiums, dense cities. 24.25–29.5 GHz is the most licensed</td></tr>\n</table></div>\n<p>Spectrum view: <b>sub-1 GHz</b> = coverage + in-building IoT · <b>1–6 GHz</b> = coverage + capacity mix (3.3–3.8 GHz initial 5G) · <b>above 6 GHz</b> = ultra-high speed (28 GHz in USA).</p>\n<h3>Communication technologies for smart healthcare</h3>\n<div class=\"tbl\"><table>\n<tr><th>Short range (Body Area Network)</th><th>Long range (to base station)</th><th>Low-power wide area</th></tr>\n<tr><td>Bluetooth · <b>ZigBee</b> (IEEE 802.15.4, WPAN, control + sensor nets) · Wi-Fi</td><td><b>LTE</b> (Long Term Evolution) · <b>WiMAX</b> (IEEE 802.16) · LTE-M for IoT (3GPP still improving coverage, battery, complexity)</td><td><b>LoRa</b> (spread spectrum, LoRaWAN) · <b>Sigfox</b> (French, 2010, meters + smartwatches)</td></tr>\n</table></div>"
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Band</th><th>Frequency</th><th>Speed</th><th>Range / note</th></tr>\n<tr><td>Low-band</td><td>600–900 MHz</td><td>5–250 Mbps</td><td>Like 4G towers, wide coverage</td></tr>\n<tr><td>Mid-band</td><td>1.7–4.7 GHz</td><td>100–900 Mbps</td><td>Several km; <b>most widely deployed</b> (metros, 2020)</td></tr>\n<tr><td>High-band (mmWave)</td><td>24–47 GHz</td><td>Gbps</td><td>Short range, blocked by walls/people, needs <b>small cells</b>; stadiums, dense cities. 24.25–29.5 GHz is the most licensed</td></tr>\n</table></div>\n<p>Spectrum view: <b>sub-1 GHz</b> = coverage + in-building IoT · <b>1–6 GHz</b> = coverage + capacity mix (3.3–3.8 GHz initial 5G) · <b>above 6 GHz</b> = ultra-high speed (28 GHz in USA).</p>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba1-slide5.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "5G spectrum: low, mid and high bands",
+       "source": "SABA 1 · slide 5"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Communication technologies for smart healthcare</h3>\n<div class=\"tbl\"><table>\n<tr><th>Short range (Body Area Network)</th><th>Long range (to base station)</th><th>Low-power wide area</th></tr>\n<tr><td>Bluetooth · <b>ZigBee</b> (IEEE 802.15.4, WPAN, control + sensor nets) · Wi-Fi</td><td><b>LTE</b> (Long Term Evolution) · <b>WiMAX</b> (IEEE 802.16) · LTE-M for IoT (3GPP still improving coverage, battery, complexity)</td><td><b>LoRa</b> (spread spectrum, LoRaWAN) · <b>Sigfox</b> (French, 2010, meters + smartwatches)</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba1-slide12.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Technologies used in future 5G networks",
+       "source": "SABA 1 · slide 12"
+      }
+     ]
     },
     {
      "type": "trap",
@@ -145,7 +185,67 @@
     },
     {
      "type": "html",
-     "html": "<ul>\n<li>Good wearable types: <b>microstrip patch, printed dipole, slot, loop</b> (compact, flexible, light, low volume).</li>\n<li>Applications: medical · wireless communication · WLAN · HiperLAN · GPS · military.</li>\n</ul>\n<h3>PIFA (Planar Inverted-F Antenna)</h3>\n<ul>\n<li>Low profile, small, cheap. <b>Bandwidth higher than a patch</b> because it's thicker.</li>\n<li>It's a <b>grounded quarter-wavelength patch</b>: ground plane + top radiating plate + feed wire + <b>shorting plate/vias</b>.</li>\n<li>Shorting the edge kills the far-end fringing field → <b>length cut by 50%</b>, gain a bit lower, but it behaves like a half-wave patch.</li>\n</ul>\n<h3>Research examples (know one line each)</h3>\n<div class=\"tbl\"><table>\n<tr><th>Design</th><th>Key trick</th></tr>\n<tr><td>Monopole + fork-slotted <b>EBG</b></td><td>EBG acts as a <b>reflector</b> → directional; Y-shaped beveled monopole covers UWB <b>3.1–10.6 GHz</b>; WBAN</td></tr>\n<tr><td>Printed loop</td><td>On <b>Kapton</b>, 0.25 and 0.4 mm thick</td></tr>\n<tr><td>All-textile metasurface PIFA (5 GHz WBAN)</td><td>High-permittivity metasurface above PIFA → <b>smaller + more gain</b></td></tr>\n<tr><td>All-textile dual-resonance PIFA (5.15–5.825 GHz WLAN)</td><td>Hollow copper rivets + nylon conductive fabric + wool felt; shorting pins + slot → wide BW</td></tr>\n<tr><td>EM head-imaging cap</td><td>Brain-stroke detection; <b>16-element</b> array in RTV silicone cap; high-εr matching layer; 0.6–2.5 GHz</td></tr>\n<tr><td>3D-printed fingernail antennas</td><td><b>Aerosol Jet</b> printing on ABS fake nail; <b>15 & 28 GHz</b> patches; silver nanoparticle ink (Optomec), cured by Pulse Forge, copper electroplated for mmWave</td></tr>\n</table></div>"
+     "html": "<ul>\n<li>Good wearable types: <b>microstrip patch, printed dipole, slot, loop</b> (compact, flexible, light, low volume).</li>\n<li>Applications: medical · wireless communication · WLAN · HiperLAN · GPS · military.</li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>PIFA (Planar Inverted-F Antenna)</h3>\n<ul>\n<li>Low profile, small, cheap. <b>Bandwidth higher than a patch</b> because it's thicker.</li>\n<li>It's a <b>grounded quarter-wavelength patch</b>: ground plane + top radiating plate + feed wire + <b>shorting plate/vias</b>.</li>\n<li>Shorting the edge kills the far-end fringing field → <b>length cut by 50%</b>, gain a bit lower, but it behaves like a half-wave patch.</li>\n</ul>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba1-slide18.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "PIFA structure: ground plane, top plate, feed and shorting plate",
+       "source": "SABA 1 · slide 18"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Research examples (know one line each)</h3>\n<div class=\"tbl\"><table>\n<tr><th>Design</th><th>Key trick</th></tr>\n<tr><td>Monopole + fork-slotted <b>EBG</b></td><td>EBG acts as a <b>reflector</b> → directional; Y-shaped beveled monopole covers UWB <b>3.1–10.6 GHz</b>; WBAN</td></tr>\n<tr><td>Printed loop</td><td>On <b>Kapton</b>, 0.25 and 0.4 mm thick</td></tr>\n<tr><td>All-textile metasurface PIFA (5 GHz WBAN)</td><td>High-permittivity metasurface above PIFA → <b>smaller + more gain</b></td></tr>\n<tr><td>All-textile dual-resonance PIFA (5.15–5.825 GHz WLAN)</td><td>Hollow copper rivets + nylon conductive fabric + wool felt; shorting pins + slot → wide BW</td></tr>\n<tr><td>EM head-imaging cap</td><td>Brain-stroke detection; <b>16-element</b> array in RTV silicone cap; high-εr matching layer; 0.6–2.5 GHz</td></tr>\n<tr><td>3D-printed fingernail antennas</td><td><b>Aerosol Jet</b> printing on ABS fake nail; <b>15 & 28 GHz</b> patches; silver nanoparticle ink (Optomec), cured by Pulse Forge, copper electroplated for mmWave</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba1-slide16.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Monopole backed with a fork-slotted EBG reflector",
+       "source": "SABA 1 · slide 16"
+      },
+      {
+       "src": "figures/saba1-slide19.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "All-textile metasurface PIFA for 5 GHz WBAN",
+       "source": "SABA 1 · slide 19"
+      },
+      {
+       "src": "figures/saba1-slide20.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "All-textile dual-resonance PIFA for 5 GHz WLAN",
+       "source": "SABA 1 · slide 20"
+      },
+      {
+       "src": "figures/saba1-slide21.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Flexible EM cap for head imaging (stroke detection)",
+       "source": "SABA 1 · slide 21"
+      },
+      {
+       "src": "figures/saba1-slide23.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "3D-printed fingernail antennas at 15 and 28 GHz",
+       "source": "SABA 1 · slide 23"
+      }
+     ]
     }
    ]
   },
@@ -164,12 +264,40 @@
      "html": "<ul>\n<li><b>Definition</b>: interrelated devices, machines, objects, animals or people with <b>unique identifiers (UIDs)</b> that transfer data over a network without human-to-human or human-to-computer interaction. Anything with an IP address counts (heart-monitor implant, biochip farm animal, car tyre sensor).</li>\n<li>~7.62 billion humans vs ~<b>20 billion IoT devices</b> by 2021.</li>\n<li><b>WirelessHART</b> (industrial IoT): low latency, high reliability, 3–5 yr battery. <b>LPWAN</b>: long links, ~10 yr battery, bits-per-second throughput.</li>\n<li>Smart device = <b>internet connectivity</b> + <b>sensors / software / actuators</b>.</li>\n</ul>"
     },
     {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba1-slide27.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Connected IoT devices vs people",
+       "source": "SABA 1 · slide 27"
+      }
+     ]
+    },
+    {
      "type": "flow",
      "code": "flowchart LR\n  S[\"Smart devices<br>sensors + processors\"] --> G[\"IoT gateway /<br>edge device\"]\n  G --> C[\"Cloud analysis\"]\n  G --> L[\"Local analysis\"]\n  C --> A[\"Act on data<br>(minimal human input)\"]\n  L --> A"
     },
     {
      "type": "html",
-     "html": "<div class=\"tbl\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>Machine-to-machine interaction · automation + control · strong monitoring · saves time and money · efficiency · better quality of life</td><td>No international compatibility standard · complexity → failure · <b>privacy + security</b> · reduced safety · job losses · AI taking over life</td></tr>\n</table></div>\n<h3>Smart healthcare</h3>\n<ul>\n<li>Real-time vitals, remote check-ups, lower cost, care beyond geography. IoT healthcare ≈ <b>$117 B by 2020</b>, <b>$158.1 B by 2022</b>.</li>\n<li>Applications: hospital asset management · behaviour-change monitoring · remote monitoring · treatment compliance · assisted living · smarter medication · telemedicine.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Service</th><th>What it is</th></tr>\n<tr><td><b>AAL</b> Ambient Assisted Living</td><td>Lets elderly people live independently and safely at home, with remote help when needed</td></tr>\n<tr><td><b>ADR</b> Adverse Drug Reaction</td><td>Bad reaction from medicine (wrong dose or mixing). IoT version: identify the drug by <b>barcode/NFC</b>, check against the patient's <b>allergy profile</b> and health record</td></tr>\n<tr><td><b>CH</b> Community Healthcare</td><td>Local IoT network across hospitals, rural or residential areas; many WBANs → a \"virtual medical-health-care centre\"; needs combined authentication</td></tr>\n</table></div>"
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>Machine-to-machine interaction · automation + control · strong monitoring · saves time and money · efficiency · better quality of life</td><td>No international compatibility standard · complexity → failure · <b>privacy + security</b> · reduced safety · job losses · AI taking over life</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba1-slide30.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Everyday IoT devices",
+       "source": "SABA 1 · slide 30"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Smart healthcare</h3>\n<ul>\n<li>Real-time vitals, remote check-ups, lower cost, care beyond geography. IoT healthcare ≈ <b>$117 B by 2020</b>, <b>$158.1 B by 2022</b>.</li>\n<li>Applications: hospital asset management · behaviour-change monitoring · remote monitoring · treatment compliance · assisted living · smarter medication · telemedicine.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Service</th><th>What it is</th></tr>\n<tr><td><b>AAL</b> Ambient Assisted Living</td><td>Lets elderly people live independently and safely at home, with remote help when needed</td></tr>\n<tr><td><b>ADR</b> Adverse Drug Reaction</td><td>Bad reaction from medicine (wrong dose or mixing). IoT version: identify the drug by <b>barcode/NFC</b>, check against the patient's <b>allergy profile</b> and health record</td></tr>\n<tr><td><b>CH</b> Community Healthcare</td><td>Local IoT network across hospitals, rural or residential areas; many WBANs → a \"virtual medical-health-care centre\"; needs combined authentication</td></tr>\n</table></div>"
     }
    ]
   },
@@ -185,7 +313,30 @@
     },
     {
      "type": "html",
-     "html": "<ul>\n<li><b>mmWave for IoT</b>: shorter λ → smaller antennas that collect power <b>more efficiently than UHF</b> → mmWave-powered IoT (wireless power transfer). Textile higher-order-mode patch: <b>24.9–31.1 GHz</b>, 3× wider than a normal patch. Rectennas power BAN devices.</li>\n<li>IoT uses licensed + unlicensed <b>sub-6 GHz</b> with tiny bandwidth (<b>&lt;5 MHz</b>) vs LTE-A's 20 MHz. Topologies: <b>star, mesh, point-to-point</b>.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Directional</th><th>Omnidirectional</th></tr>\n<tr><td><b>Yagi</b> (long range, SCADA), <b>sector/panel</b> (wider beam; stack for 360° at SigFox/LoRa/WLAN base stations), horn, parabolic dish</td><td>Rubber duck, whip, chip, PCB, patch, wire, dome, GPS antennas. Used in most end devices</td></tr>\n</table></div>\n<h3>Research papers (one line each)</h3>\n<div class=\"tbl\"><table>\n<tr><th>Paper</th><th>Takeaway</th></tr>\n<tr><td>Dual UWB <b>CPW-fed</b> printed antenna</td><td>1.1–2.7 GHz + 3.15–3.65 GHz → Wi-Fi/BT 2.45, 3G/4G, 5G 3.4–3.6 GHz; low profile</td></tr>\n<tr><td>Position tolerance design for array</td><td>Element position error ruins <b>gain + sidelobes</b>; sensitivity analysis; tested on 20×20 array</td></tr>\n<tr><td><b>Massive MIMO</b> capacity</td><td>Many BS antennas (m) vs single-antenna users (n). Downlink capacity grows as <b>log₂ m</b>, per-user capacity drops as <b>log₂ n</b>. More channel coupling → less capacity</td></tr>\n<tr><td>Platform-tolerant <b>RFID</b> tag</td><td>Folded patch on FR4 + loop feeder on paper; <b>902–928 MHz (US)</b>, tunable to <b>865–868 MHz (EU)</b></td></tr>\n<tr><td>Randomness in element position</td><td>Coupled structural–electromagnetic statistical model</td></tr>\n</table></div>"
+     "html": "<ul>\n<li><b>mmWave for IoT</b>: shorter λ → smaller antennas that collect power <b>more efficiently than UHF</b> → mmWave-powered IoT (wireless power transfer). Textile higher-order-mode patch: <b>24.9–31.1 GHz</b>, 3× wider than a normal patch. Rectennas power BAN devices.</li>\n<li>IoT uses licensed + unlicensed <b>sub-6 GHz</b> with tiny bandwidth (<b>&lt;5 MHz</b>) vs LTE-A's 20 MHz. Topologies: <b>star, mesh, point-to-point</b>.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Directional</th><th>Omnidirectional</th></tr>\n<tr><td><b>Yagi</b> (long range, SCADA), <b>sector/panel</b> (wider beam; stack for 360° at SigFox/LoRa/WLAN base stations), horn, parabolic dish</td><td>Rubber duck, whip, chip, PCB, patch, wire, dome, GPS antennas. Used in most end devices</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba1-slide44.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Directional vs omnidirectional antennas for IoT",
+       "source": "SABA 1 · slide 44"
+      },
+      {
+       "src": "figures/saba1-slide45.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Common IoT antenna types",
+       "source": "SABA 1 · slide 45"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Research papers (one line each)</h3>\n<div class=\"tbl\"><table>\n<tr><th>Paper</th><th>Takeaway</th></tr>\n<tr><td>Dual UWB <b>CPW-fed</b> printed antenna</td><td>1.1–2.7 GHz + 3.15–3.65 GHz → Wi-Fi/BT 2.45, 3G/4G, 5G 3.4–3.6 GHz; low profile</td></tr>\n<tr><td>Position tolerance design for array</td><td>Element position error ruins <b>gain + sidelobes</b>; sensitivity analysis; tested on 20×20 array</td></tr>\n<tr><td><b>Massive MIMO</b> capacity</td><td>Many BS antennas (m) vs single-antenna users (n). Downlink capacity grows as <b>log₂ m</b>, per-user capacity drops as <b>log₂ n</b>. More channel coupling → less capacity</td></tr>\n<tr><td>Platform-tolerant <b>RFID</b> tag</td><td>Folded patch on FR4 + loop feeder on paper; <b>902–928 MHz (US)</b>, tunable to <b>865–868 MHz (EU)</b></td></tr>\n<tr><td>Randomness in element position</td><td>Coupled structural–electromagnetic statistical model</td></tr>\n</table></div>"
     }
    ]
   },
@@ -205,7 +356,23 @@
     },
     {
      "type": "html",
-     "html": "<ul>\n<li>Size limits power → limits functionality; size also sets antenna size and efficiency.</li>\n<li>Tissue absorbs high frequencies → carrier frequency limited → <b>data rate limited</b>.</li>\n<li>Carrier amplitude ≥ supply voltage, so the first block is an <b>attenuator</b>, not an amplifier.</li>\n<li><b>FM and PAM are never used</b> (poor efficiency). AM, PM, QAM are used.</li>\n<li>Coils work in the <b>near field</b> → short range. Inductive links are <b>half-duplex</b>.</li>\n<li>Keep the implant demodulator simple; push complexity to the external side.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Downlink scheme</th><th>Plus</th><th>Minus</th></tr>\n<tr><td><b>BASK</b></td><td>Simplest</td><td>Amplitude-noise sensitive; data rate ≈ <b>10% of carrier</b></td></tr>\n<tr><td><b>BFSK</b></td><td>Data-to-carrier up to <b>67%</b></td><td>Needs a wide passband → hurts power transfer</td></tr>\n<tr><td><b>BPSK</b></td><td>Fixed amplitude + frequency → stable power</td><td>Complex demodulator (PLL / <b>Costas loop</b>)</td></tr>\n</table></div>\n<div class=\"tbl\"><table>\n<tr><th>Uplink scheme</th><th>How</th></tr>\n<tr><td><b>LSK</b> (load shift keying), most common</td><td>Data shorts the implant coil; impedance change is <b>reflected</b> to the transmitter. Don't short too long or power drops</td></tr>\n<tr><td>BPSK</td><td>Retune the implant RLC by adding/removing capacitance</td></tr>\n<tr><td><b>PPSK</b> (passive phase shift keying)</td><td>~10% of carrier rate without disturbing the power link</td></tr>\n</table></div>\n<h3>Implant heating (3 causes)</h3>"
+     "html": "<ul>\n<li>Size limits power → limits functionality; size also sets antenna size and efficiency.</li>\n<li>Tissue absorbs high frequencies → carrier frequency limited → <b>data rate limited</b>.</li>\n<li>Carrier amplitude ≥ supply voltage, so the first block is an <b>attenuator</b>, not an amplifier.</li>\n<li><b>FM and PAM are never used</b> (poor efficiency). AM, PM, QAM are used.</li>\n<li>Coils work in the <b>near field</b> → short range. Inductive links are <b>half-duplex</b>.</li>\n<li>Keep the implant demodulator simple; push complexity to the external side.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Downlink scheme</th><th>Plus</th><th>Minus</th></tr>\n<tr><td><b>BASK</b></td><td>Simplest</td><td>Amplitude-noise sensitive; data rate ≈ <b>10% of carrier</b></td></tr>\n<tr><td><b>BFSK</b></td><td>Data-to-carrier up to <b>67%</b></td><td>Needs a wide passband → hurts power transfer</td></tr>\n<tr><td><b>BPSK</b></td><td>Fixed amplitude + frequency → stable power</td><td>Complex demodulator (PLL / <b>Costas loop</b>)</td></tr>\n</table></div>\n<div class=\"tbl\"><table>\n<tr><th>Uplink scheme</th><th>How</th></tr>\n<tr><td><b>LSK</b> (load shift keying), most common</td><td>Data shorts the implant coil; impedance change is <b>reflected</b> to the transmitter. Don't short too long or power drops</td></tr>\n<tr><td>BPSK</td><td>Retune the implant RLC by adding/removing capacitance</td></tr>\n<tr><td><b>PPSK</b> (passive phase shift keying)</td><td>~10% of carrier rate without disturbing the power link</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba2-slide6.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Uplink: load shift keying and the reflected impedance",
+       "source": "SABA 2 · slide 6"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Implant heating (3 causes)</h3>"
     },
     {
      "type": "flow",
@@ -232,12 +399,70 @@
      "html": "<ul>\n<li><b>IUPAC definition</b>: an integrated receptor–transducer device giving selective quantitative or semi-quantitative info using a <b>biological recognition element</b>.</li>\n<li>First biosensor: <b>Clark & Lyons, 1962</b> (glucose oxidase electrode). First commercial: <b>Yellow Springs Instruments, 1972</b>, blood glucose.</li>\n<li>Unique point: receptor and transducer are <b>in one device</b> (a bioanalytical system needs extra reagents).</li>\n</ul>"
     },
     {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba2-slide14.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Elements and components of a typical biosensor",
+       "source": "SABA 2 · slide 14"
+      }
+     ]
+    },
+    {
      "type": "flow",
      "code": "flowchart LR\n  A[\"Analyte<br>(target)\"] --> B[\"Bioreceptor<br>enzyme, antibody, DNA\"] --> T[\"Transducer<br>bio-event → electric signal\"] --> S[\"Signal processing<br>+ display\"]"
     },
     {
      "type": "html",
-     "html": "<div class=\"tbl\"><table>\n<tr><th>Classify by transduction</th><th>Classify by receptor</th></tr>\n<tr><td>Electrical · <b>electrochemical</b> (most used: cheap, small) · optical · piezoelectric · thermal/calorimetric (also gravimetric)</td><td>Enzymatic (most common) · geno-sensors · immuno-sensors / DNA-based</td></tr>\n</table></div>\n<h3>Design constraints</h3>\n<ul>\n<li>Pick the biological element (protein/nucleic acid; periplasmic binding proteins bind many analytes) and the transducer chemistry (sets signal quality); must give fast, real-time, reproducible readings.</li>\n<li><b>Invasive</b>: size, power, efficiency, and above all <b>biocompatibility</b> (immune attack). Encapsulate in porous Si, thermal SiO₂, polysilicon, silicon nitride, titanium, SU-8.</li>\n<li><b>Non-invasive</b> (wearable): size and power are easy, but <b>noise + interference</b> → heavy filtering.</li>\n</ul>\n<h3>Electrochemical types</h3>\n<div class=\"tbl\"><table>\n<tr><th>Type</th><th>Measures</th><th>Key facts</th></tr>\n<tr><td><b>Potentiometric</b></td><td>Potential at <b>~zero current</b></td><td>ISE / <b>ISFET</b>; <b>Nernst</b>: E = E⁰ − (RT/nF) ln Q. <b>LAPS</b>: n-Si + 30 nm SiOₓ + 100 nm Si₃N₄ + ITO, LED-activated, measures pH</td></tr>\n<tr><td><b>Amperometric</b></td><td>Current</td><td><b>Clark O₂ electrode</b>: Pt cathode + Ag/AgCl anode; current ∝ O₂. Constant potential = amperometry; swept = voltammetry. <b>Most common</b> (glucose sensors)</td></tr>\n<tr><td><b>Impedimetric</b> (conductometric)</td><td>Impedance Z (R, C)</td><td>Part of a <b>Wheatstone bridge</b>; urea with urease; less popular</td></tr>\n</table></div>\n<div class=\"tbl\"><table>\n<tr><th>Other type</th><th>Principle</th></tr>\n<tr><td>Thermal / calorimetric</td><td>Reactions release/absorb heat → <b>enzyme thermistor</b> measures temperature shift (enthalpy)</td></tr>\n<tr><td>Piezoelectric</td><td>Crystal + 2 electrodes oscillates; analyte binding adds <b>mass → resonant frequency shifts</b></td></tr>\n<tr><td>Magnetic</td><td>Old ones too big; new ones use <b>GMR</b> (giant magnetoresistance)</td></tr>\n<tr><td>Pyroelectric</td><td>Temperature change → polarization change → voltage</td></tr>\n<tr><td>Ion channel</td><td>Membrane proteins controlling ion flow detect drugs, proteins, microbes</td></tr>\n</table></div>"
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Classify by transduction</th><th>Classify by receptor</th></tr>\n<tr><td>Electrical · <b>electrochemical</b> (most used: cheap, small) · optical · piezoelectric · thermal/calorimetric (also gravimetric)</td><td>Enzymatic (most common) · geno-sensors · immuno-sensors / DNA-based</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba2-slide12.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "How biosensors are classified",
+       "source": "SABA 2 · slide 12"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Design constraints</h3>\n<ul>\n<li>Pick the biological element (protein/nucleic acid; periplasmic binding proteins bind many analytes) and the transducer chemistry (sets signal quality); must give fast, real-time, reproducible readings.</li>\n<li><b>Invasive</b>: size, power, efficiency, and above all <b>biocompatibility</b> (immune attack). Encapsulate in porous Si, thermal SiO₂, polysilicon, silicon nitride, titanium, SU-8.</li>\n<li><b>Non-invasive</b> (wearable): size and power are easy, but <b>noise + interference</b> → heavy filtering.</li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Electrochemical types</h3>\n<div class=\"tbl\"><table>\n<tr><th>Type</th><th>Measures</th><th>Key facts</th></tr>\n<tr><td><b>Potentiometric</b></td><td>Potential at <b>~zero current</b></td><td>ISE / <b>ISFET</b>; <b>Nernst</b>: E = E⁰ − (RT/nF) ln Q. <b>LAPS</b>: n-Si + 30 nm SiOₓ + 100 nm Si₃N₄ + ITO, LED-activated, measures pH</td></tr>\n<tr><td><b>Amperometric</b></td><td>Current</td><td><b>Clark O₂ electrode</b>: Pt cathode + Ag/AgCl anode; current ∝ O₂. Constant potential = amperometry; swept = voltammetry. <b>Most common</b> (glucose sensors)</td></tr>\n<tr><td><b>Impedimetric</b> (conductometric)</td><td>Impedance Z (R, C)</td><td>Part of a <b>Wheatstone bridge</b>; urea with urease; less popular</td></tr>\n</table></div>\n<div class=\"tbl\"><table>\n<tr><th>Other type</th><th>Principle</th></tr>\n<tr><td>Thermal / calorimetric</td><td>Reactions release/absorb heat → <b>enzyme thermistor</b> measures temperature shift (enthalpy)</td></tr>\n<tr><td>Piezoelectric</td><td>Crystal + 2 electrodes oscillates; analyte binding adds <b>mass → resonant frequency shifts</b></td></tr>\n<tr><td>Magnetic</td><td>Old ones too big; new ones use <b>GMR</b> (giant magnetoresistance)</td></tr>\n<tr><td>Pyroelectric</td><td>Temperature change → polarization change → voltage</td></tr>\n<tr><td>Ion channel</td><td>Membrane proteins controlling ion flow detect drugs, proteins, microbes</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba2-slide20.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Potentiometric biosensor structure",
+       "source": "SABA 2 · slide 20"
+      },
+      {
+       "src": "figures/saba2-slide21.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Amperometric biosensor (Clark electrode)",
+       "source": "SABA 2 · slide 21"
+      },
+      {
+       "src": "figures/saba2-slide27.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Piezoelectric biosensor setup",
+       "source": "SABA 2 · slide 27"
+      }
+     ]
     }
    ]
   },
@@ -254,6 +479,18 @@
     {
      "type": "html",
      "html": "<ul>\n<li>Telemetry hardware: <b>MCU + ultra-low-power RF transceiver + antenna + analog conditioning + ADC + power module</b>. Wireless also <b>isolates the body from AC mains</b>.</li>\n<li>MEMS: pressure sensors, microphones, accelerometers, gyros, microfluidics, drug micro-dispensers, IR temperature, energy harvesters. Digital accelerometers output <b>PWM</b> (low complexity/power, but need tight sync).</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Sensor</th><th>Reads</th><th>Remember</th></tr>\n<tr><td><b>ECG</b></td><td>Heart</td><td>Electrodes + amp + transmitter; dry non-contact capacitive electrodes; 12-lead → 3-lead; <b>CNT/PDMS</b> dry electrode (sweat/motion robust)</td></tr>\n<tr><td><b>EEG</b></td><td>Brain cortex</td><td><b>International 10–20 system</b> for electrode placement; active electrodes; brain–machine interface</td></tr>\n<tr><td><b>EMG</b></td><td>Muscle</td><td>Rehab devices; detects dystrophy, ALS, nerve damage; armband gesture recognition</td></tr>\n<tr><td><b>PPG</b></td><td>Blood volume (optical)</td><td>IR LED + photodetector. <b>DC = tissue</b>, <b>AC = blood volume pulse</b>; AC height ∝ pulse pressure; also breathing, hypovolemia</td></tr>\n<tr><td><b>Pulse oximeter</b></td><td>O₂ saturation</td><td><b>Two wavelengths</b>; SpO₂ = HbO₂ / (HbO₂ + Hb); transmissive (finger) or reflectance (forehead, chest)</td></tr>\n<tr><td>Motion</td><td>Movement</td><td>Accelerometer (piezoelectric, piezoresistive, capacitive), magnetoresistive (Lorentz force), goniometer (angle), EM tracking, textile, shoe force sensor</td></tr>\n<tr><td>Chemical</td><td>Glucose, O₂</td><td>Glucose oxidase → <b>H₂O₂</b> measured by potentiostat; contact-lens sensor; 0.5 × 2 mm chip</td></tr>\n<tr><td><b>Capsule</b></td><td>GI tract</td><td>Since 1960s; temp (Si diode), pH (<b>ISFET</b>), conductivity (gold electrodes), dissolved O₂ (3-electrode cell); <b>SmartPill</b> = temp + pressure + pH</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba2-slide37.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Pulse oximetry: wearable sensing system",
+       "source": "SABA 2 · slide 37"
+      }
+     ]
     }
    ]
   },
@@ -274,6 +511,32 @@
     {
      "type": "html",
      "html": "<ul>\n<li><b>Step-powered RFID shoe</b>: piezo in heel, dipole antenna arms shaped like the Nike logo; each step → energy in a 4.7 µF capacitor → ~1.5 RFID packets at 4 dBm. Fine for low-data vitals (temperature).</li>\n<li><b>Near-field magnetic coupling</b>: pacemakers, smart cards; distance must be <b>&lt; λ/10</b> (~a foot). Inductive WPT = tens of cm; microwave WPT = km (space solar).</li>\n<li>IMD power: <b>µW to hundreds of µW</b>. Wireless powering removes wires through skin and battery-replacement surgery, but must stay efficient to limit SAR.</li>\n<li><b>Resonant inductive coupling</b> vs <b>SCMR</b> (strongly coupled magnetic resonance): the two most popular for IMDs. EM resonance reaches <b>1–2 m</b>. <b>Double-spiral resonators</b> beat helical/spiral.</li>\n<li><b>Far-field harvesting</b>: RFID EPC Gen-2 (<b>860–960 MHz</b>); ambient TV/cell in VHF/UHF. Demo: paper antenna, 2 dBi, <b>500–700 MHz</b>, TV tower 6.5 km away, powers temp/pressure sensors every 3–5 min.</li>\n</ul>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba2-slide44.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Power levels of energy-harvesting sources",
+       "source": "SABA 2 · slide 44"
+      },
+      {
+       "src": "figures/saba2-slide46.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Step-powered RFID shoe",
+       "source": "SABA 2 · slide 46"
+      },
+      {
+       "src": "figures/saba2-slide51.jpg",
+       "w": 1400,
+       "h": 1082,
+       "caption": "Far-field (TV signal) power-harvesting prototype",
+       "source": "SABA 2 · slide 51"
+      }
+     ]
     }
    ]
   },
@@ -298,6 +561,39 @@
     {
      "type": "html",
      "html": "<ul>\n<li>IMD uses: glucose monitoring, <b>capsule endoscopy</b>, pacemakers, defibrillators, <b>ICP</b> (intracranial pressure), cochlear/retinal implants, FES, insulin pumps, hypopnea, COPD warning.</li>\n<li><b>Implantable</b>: placed by surgery (epidermal or deep). <b>Ingestible</b>: capsule you swallow; <b>wireless capsule endoscopy (WCE)</b> streams GI-tract images in real time.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Medical band</th><th>Frequency</th></tr>\n<tr><td><b>MICS</b> (Medical Implant Communication Service)</td><td>402–405 MHz</td></tr>\n<tr><td><b>WMTS</b> (Wireless Medical Telemetry Service)</td><td>1427–1432 MHz (also 1.395–1.432 GHz)</td></tr>\n<tr><td>Midfield band</td><td>1824–1980 MHz</td></tr>\n<tr><td><b>ISM</b></td><td>902–928 MHz and 2400–2483.5 MHz</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba7-slide3.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Remote healthcare with implantable devices",
+       "source": "SABA 7 · slide 3"
+      },
+      {
+       "src": "figures/saba7-slide10.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Where biomedical devices sit: on, off and in the body",
+       "source": "SABA 7 · slide 10"
+      },
+      {
+       "src": "figures/saba7-slide6.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Practical implantable devices",
+       "source": "SABA 7 · slide 6"
+      },
+      {
+       "src": "figures/saba7-slide12.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Ingestible devices (capsules)",
+       "source": "SABA 7 · slide 12"
+      }
+     ]
     }
    ]
   },
@@ -318,6 +614,32 @@
     {
      "type": "html",
      "html": "<div class=\"tbl\"><table>\n<tr><th>Tissue</th><th>Frequency</th><th>εr</th><th>σ (S/m)</th></tr>\n<tr><td>Head</td><td>MICS 402 MHz</td><td>43.5</td><td>0.87</td></tr>\n<tr><td>Skin</td><td>915 MHz</td><td>41.33</td><td>0.872</td></tr>\n<tr><td>Skin</td><td>2.45 GHz</td><td>38</td><td>1.45</td></tr>\n<tr><td>Muscle</td><td>4 GHz</td><td>50.82</td><td>3.02</td></tr>\n</table></div>\n<ul>\n<li>Typical implant depth: <b>3–4 mm</b>. 7-layer head: skin, bone, fat, dura, CSF, grey matter, white matter.</li>\n<li><b>Fat has much lower εr</b> → resonance <b>shifts up</b> in fat. Skin vs muscle: little difference.</li>\n<li>For a capsule, location changes the <b>radiation pattern</b> but hardly the S-parameters.</li>\n<li><b>Biocompatibility</b>: Rogers RT/duroid 6010 (εr 10.2) is <b>not</b> biocompatible → encase in <b>ceramic alumina Al₂O₃</b> (εr 9.8, 0.25 mm). Also ULTRALAM 3850HT (εr 2.9), PEEK capsule shell (εr 3.2).</li>\n<li><b>Miniaturisation tricks</b>: shorting pin, slots/open-ended cuts in radiator and ground, high-εr substrate, spiral arms. Smallest: <b>9.8 mm³</b> (7 × 7 × 0.2 mm).</li>\n<li><b>Wide bandwidth</b> (two merged resonances) = immunity to detuning. <b>Circular polarization</b> = immune to orientation mismatch.</li>\n<li>Implant gains are tiny: about <b>−20 to −35 dBi</b>.</li>\n<li><b>Antenna as sensor</b>: tumour changes tissue permittivity → resonance shifts (εr +10 → 9–18 MHz down). Breast tumour detection at 2.45 GHz.</li>\n</ul>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba7-slide26.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Body phantoms: scalp, three-layer, muscle cylinder, voxel",
+       "source": "SABA 7 · slide 26"
+      },
+      {
+       "src": "figures/saba7-slide28.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Homogeneous skin phantom vs realistic human model",
+       "source": "SABA 7 · slide 28"
+      },
+      {
+       "src": "figures/saba7-slide14.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Head-implant antenna tested in a head phantom",
+       "source": "SABA 7 · slide 14"
+      }
+     ]
     }
    ]
   },
@@ -344,6 +666,25 @@
      "html": "<ul>\n<li><b>Worked example</b>: 1 g SAR = 730.07 W/kg at 1 W → Pmax = 1.6 / 730.07 = <b>2.19 mW</b>. 10 g SAR = 89.70 → 2 / 89.70 = 22.3 mW (slide: 22.45).</li>\n<li>Implant input power is anyway capped at <b>25 µW (−16 dBm)</b>, way below Pmax → safe.</li>\n<li>More conductive tissue (e.g. leg) → higher SAR.</li>\n<li><b>SAR testing</b> (phones): liquid-filled dummy head/body, phone at max power in every band and position, <b>robotic probe</b> maps E-field on a grid; only the highest SAR per band is reported.</li>\n</ul>"
     },
     {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba7-slide34.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "SAR inside heart and intestine models",
+       "source": "SABA 7 · slide 34"
+      },
+      {
+       "src": "figures/saba7-slide44.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "SAR in a skin phantom and a head voxel model",
+       "source": "SABA 7 · slide 44"
+      }
+     ]
+    },
+    {
      "type": "trap",
      "label": "Don't get cooked",
      "html": "1.6 W/kg goes with <b>1 g</b> (US); 2 W/kg goes with <b>10 g</b> (EU). Mixing them is the classic L."
@@ -367,6 +708,25 @@
     {
      "type": "html",
      "html": "<div class=\"tbl\"><table>\n<tr><th>Quantity</th><th>Formula (dB)</th></tr>\n<tr><td>Free-space path loss</td><td><code>Lf = 20 log₁₀(4πd / λ)</code></td></tr>\n<tr><td>Link CNR</td><td><code>CNR_link = Pt + Gt + Gr − Lf − N0</code></td></tr>\n<tr><td>Noise density</td><td><code>N0 = 10 log k + 10 log Ti</code>, <code>Ti = T0(NF − 1)</code></td></tr>\n<tr><td>Required CNR</td><td><code>CNR_req = Eb/N0 + 10 log Br − Gc + Gd</code></td></tr>\n<tr><td>Link margin</td><td><code>LM = CNR_link − CNR_req</code> or <code>LM = Ap − Rp</code></td></tr>\n<tr><td>Available / required power</td><td><code>Ap = Pt + Gt + Gr − Lf</code> · <code>Rp = Eb/N0 + kT0 + Br</code></td></tr>\n</table></div>\n<ul>\n<li>Typical: BPSK, BER &lt; 10⁻⁵, <b>Eb/N0 = 9.6 dB</b>, Br = 1 Mbps, receiver dipole ~2 dBi.</li>\n<li>Pt: <b>−16 dBm (25 µW)</b> for skin implants; <b>−4 dBm</b> for gastro/capsule (silver-oxide battery 3 V, 55 mAh, 9–10 h, 20 mW).</li>\n<li>Power is capped by <b>SAR</b> and by <b>EIRP</b> rules (avoid interference). Lower frequencies travel better in the body, but higher (ISM) bands allow more radiated power.</li>\n<li>Results to quote: Br ≤ 7 kb/s works to <b>10 m</b>; Br = 5 Mbps keeps LM &gt; 0 to <b>40 m</b>. Higher bit rate → shorter range.</li>\n</ul>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba7-slide53.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Link margin: available vs required power",
+       "source": "SABA 7 · slide 53"
+      },
+      {
+       "src": "figures/saba7-slide56.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Link margin vs distance for different bit rates",
+       "source": "SABA 7 · slide 56"
+      }
+     ]
     }
    ]
   },
@@ -382,7 +742,44 @@
     },
     {
      "type": "html",
-     "html": "<ul>\n<li>ICP system: antenna + electronics + sensors + 2 batteries in <b>434.72 mm³</b>, all in alumina. Metal detunes → <b>restored by ground-slot changes</b>.</li>\n<li>Antenna–PCB coupling: smaller gap → worse matching. Minimum gap chosen = <b>0.4 mm</b>.</li>\n<li>Capsule battery (PEC cylinder) shifts resonance <b>up</b> (to 410 / 415 MHz for 5 / 10 mm batteries); efficiency drops from −35.79 to −36.51 dB; bandwidth stays about the same.</li>\n<li>WCE model: LED + camera, battery, optical dome, <b>PEEK shell</b> (εr 3.2), total height 11 mm. Conformal antenna detunes after integration → retuned via ground slots.</li>\n<li><b>Loop / RIS antennas</b> leave a central space for circuits; a PEC box there barely changes S11 or AR.</li>\n<li>Brain–machine interface: antenna sits <b>below the bone, above the dura</b> in a 7-layer head model; measured in semi-solid artificial tissue (ATE) phantoms.</li>\n</ul>\n<h3>Complete implantable antenna design flow</h3>"
+     "html": "<ul>\n<li>ICP system: antenna + electronics + sensors + 2 batteries in <b>434.72 mm³</b>, all in alumina. Metal detunes → <b>restored by ground-slot changes</b>.</li>\n<li>Antenna–PCB coupling: smaller gap → worse matching. Minimum gap chosen = <b>0.4 mm</b>.</li>\n<li>Capsule battery (PEC cylinder) shifts resonance <b>up</b> (to 410 / 415 MHz for 5 / 10 mm batteries); efficiency drops from −35.79 to −36.51 dB; bandwidth stays about the same.</li>\n<li>WCE model: LED + camera, battery, optical dome, <b>PEEK shell</b> (εr 3.2), total height 11 mm. Conformal antenna detunes after integration → retuned via ground slots.</li>\n<li><b>Loop / RIS antennas</b> leave a central space for circuits; a PEC box there barely changes S11 or AR.</li>\n<li>Brain–machine interface: antenna sits <b>below the bone, above the dura</b> in a 7-layer head model; measured in semi-solid artificial tissue (ATE) phantoms.</li>\n</ul>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/saba7-slide59.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Electronics inside an implant (ICP monitor)",
+       "source": "SABA 7 · slide 59"
+      },
+      {
+       "src": "figures/saba7-slide62.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Antenna–PCB coupling and the minimum gap",
+       "source": "SABA 7 · slide 62"
+      },
+      {
+       "src": "figures/saba7-slide66.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Capsule integration: coupling and retuning",
+       "source": "SABA 7 · slide 66"
+      },
+      {
+       "src": "figures/saba7-slide89.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "7-layer head model for a brain–machine interface antenna",
+       "source": "SABA 7 · slide 89"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Complete implantable antenna design flow</h3>"
     },
     {
      "type": "flow",

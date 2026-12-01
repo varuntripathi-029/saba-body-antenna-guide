@@ -1,7 +1,17 @@
 export type Block =
   | { type: 'html'; html: string }
   | { type: 'think' | 'trap'; label: string; html: string }
-  | { type: 'flow'; code: string };
+  | { type: 'flow'; code: string }
+  | { type: 'figures'; items: Figure[] };
+
+/** A slide image taken from the course PDFs. */
+export interface Figure {
+  src: string;
+  w: number;
+  h: number;
+  caption: string;
+  source: string;
+}
 
 export interface Section {
   id: string;

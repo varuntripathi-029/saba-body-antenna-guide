@@ -95,7 +95,7 @@ export default function Mermaid({ code, title }: { code: string; title: string }
             <span className="flow-hint" aria-hidden="true">⤢ Tap to enlarge</span>
             <div className="flow-svg" dangerouslySetInnerHTML={{ __html: svg }} />
           </button>
-          <FlowViewer svg={open ? svg : null} title={title} onClose={() => setOpen(false)} />
+          <FlowViewer content={open ? { kind: 'svg', svg } : null} title={title} onClose={() => setOpen(false)} />
         </>
       ) : failed ? (
         <pre className="flow-fallback">{code}</pre>

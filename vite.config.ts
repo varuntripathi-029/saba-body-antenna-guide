@@ -10,6 +10,8 @@ export default defineConfig(({ mode }) => {
     // Relative asset paths: the same build works at a domain root (Vercel, Netlify)
     // and under a sub-path (GitHub Pages /repo-name/).
     base: './',
+    // Each site ships only its own static files (SABA has slide figures; IC Fab has none).
+    publicDir: `public-${site}`,
     plugins: [react()],
     resolve: {
       alias: {

@@ -3,8 +3,11 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import site from '@site';
 
+/** What the viewer shows: a rendered flowchart (SVG markup) or a slide image. */
+export type ViewerContent = { kind: 'svg'; svg: string } | { kind: 'img'; src: string; w: number; h: number };
+
 interface Props {
-  svg: string | null;
+  content: ViewerContent | null;
   title: string;
   onClose: () => void;
 }
@@ -35,7 +38,7 @@ function standalone(svg: string, scale = 1): { text: string; w: number; h: numbe
 }
 
 function safeName(title: string) {
-  return title.replace(/[^\w\s-]+/g, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 60) || 'flowchart';
+  return title.replace(/[^\w\s-]+/g, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 100) || 'flowchart';
 }
 
 function download(blob: Blob, filename: string) {
@@ -81,7 +84,8 @@ async function savePng(svg: string, title: string): Promise<'png' | 'svg'> {
   }
 }
 
-export default function FlowViewer({ svg, title, onClose }: Props) {
+export default function FlowViewer({ content, title, onClose }: Props) {
+  const svg = content ? (content.kind === 'svg' ? content.svg : content.src) : null;
   const stageRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [view, setView] = useState({ s: 1, x: 0, y: 0 });
@@ -89,7 +93,7 @@ export default function FlowViewer({ svg, title, onClose }: Props) {
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ d: number; s: number; cx: number; cy: number; x: number; y: number } | null>(null);
   const drag = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
-  const size = svg ? svgSize(svg) : { w: 1, h: 1 };
+  const size = !content ? { w: 1, h: 1 } : content.kind === 'svg' ? svgSize(content.svg) : { w: content.w, h: content.h };
 
   const fit = useCallback(() => {
     const st = stageRef.current;
@@ -205,10 +209,22 @@ export default function FlowViewer({ svg, title, onClose }: Props) {
   };
 
   const save = async () => {
-    if (!svg) return;
+    if (!content) return;
     setSaving('Saving…');
-    const kind = await savePng(svg, title);
-    setSaving(kind === 'png' ? 'Saved as PNG' : 'Saved as SVG');
+    let label = 'Saved';
+    if (content.kind === 'svg') {
+      label = (await savePng(content.svg, title)) === 'png' ? 'Saved as PNG' : 'Saved as SVG';
+    } else {
+      try {
+        const blob = await fetch(content.src).then((r) => r.blob());
+        download(blob, `${safeName(title)}.jpg`);
+        label = 'Saved as JPG';
+      } catch {
+        window.open(content.src, '_blank', 'noopener');
+        label = 'Opened image';
+      }
+    }
+    setSaving(label);
     setTimeout(() => setSaving(''), 2200);
   };
 
@@ -219,7 +235,7 @@ export default function FlowViewer({ svg, title, onClose }: Props) {
           className="viewer"
           role="dialog"
           aria-modal="true"
-          aria-label={`Flowchart: ${title}`}
+          aria-label={title}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -245,13 +261,24 @@ export default function FlowViewer({ svg, title, onClose }: Props) {
             onPointerCancel={onPointerUp}
             onDoubleClick={onDouble}
           >
-            <motion.div
-              className="viewer-canvas"
-              style={{ width: size.w, height: size.h, x: view.x, y: view.y, scale: view.s }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              dangerouslySetInnerHTML={{ __html: svg }}
-            />
+            {content?.kind === 'img' ? (
+              <motion.div
+                className="viewer-canvas is-img"
+                style={{ width: size.w, height: size.h, x: view.x, y: view.y, scale: view.s }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <img src={content.src} width={size.w} height={size.h} alt={title} draggable={false} />
+              </motion.div>
+            ) : (
+              <motion.div
+                className="viewer-canvas"
+                style={{ width: size.w, height: size.h, x: view.x, y: view.y, scale: view.s }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                dangerouslySetInnerHTML={{ __html: svg ?? '' }}
+              />
+            )}
           </div>
           <p className="viewer-hint">Scroll or pinch to zoom · drag to move · double-click to zoom in · Esc to close</p>
         </motion.div>

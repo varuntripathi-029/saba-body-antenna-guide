@@ -5,6 +5,7 @@ import SpotlightCard from '../components/rb/SpotlightCard';
 import SplitText from '../components/rb/SplitText';
 import ShinyText from '../components/rb/ShinyText';
 import Mermaid from '../components/Mermaid';
+import Figures from '../components/Figures';
 import Rail from '../components/Rail';
 import C from '../lib/content';
 import site from '@site';
@@ -36,6 +37,7 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
 function BlockView({ block, title }: { block: Block; title: string }) {
   const c = site.colors;
   if (block.type === 'flow') return <Mermaid code={block.code} title={title} />;
+  if (block.type === 'figures') return <Figures items={block.items} />;
   if (block.type === 'think')
     return (
       <SpotlightCard
