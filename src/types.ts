@@ -46,6 +46,7 @@ export interface Content {
   QG: string[];
   QA: string[];
   HYPE: string[];
+  PYQ?: Pyq;
 }
 
 /** a stage index, "loop" (many stages lit at once) or "done" (all passed) */
@@ -75,4 +76,10 @@ export interface SiteConfig {
   fonts: { display: string; body: string; mono: string };
   marquee: [string, string];
   heroStats: { label: string; value: number; suffix?: string }[];
+}
+
+/** Past paper: each part is [question, marks, answer html]. */
+export interface Pyq {
+  paper: string;
+  qs: { no: string; marks: string; parts: [string, string, string][] }[];
 }

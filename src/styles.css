@@ -262,3 +262,46 @@ html[data-site="saba"]{--texture:linear-gradient(rgba(179,18,46,.10) 1px,transpa
 .graph svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--f-body)}
 .graph figcaption{font-size:.85rem;color:var(--muted);margin-top:6px;text-align:center}
 .prose td ul{margin:0;padding-left:1.1em}
+
+/* flashcard: question + tap-to-reveal answer (no 3D flip) */
+.flash{display:flex;flex-direction:column;gap:12px;width:100%;min-height:240px;padding:28px 26px;border-radius:22px;border:1px solid var(--line);background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);cursor:pointer;color:inherit;font:inherit;text-align:left;transition:border-color .2s}
+.flash:hover,.flash.is-open{border-color:var(--accent)}
+.flash .side{font:600 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.flash .txt{font:600 clamp(1.15rem,2.4vw,1.45rem)/1.4 var(--f-display);white-space:pre-line}
+.flash .ans{display:flex;flex-direction:column;gap:6px;overflow:hidden;padding:14px 16px;border-radius:14px;background:var(--accent-soft);border-left:3px solid var(--accent)}
+.flash .ans-txt{font:400 1.02rem/1.6 var(--f-body);white-space:pre-line}
+.flash .hint{margin-top:auto;font:400 .74rem var(--f-mono);color:var(--muted)}
+@media (max-width:640px){.flash{padding:22px 18px;min-height:220px}}
+
+/* PYQ answer sheet */
+.pyq-cta{margin:40px 0 10px;padding:26px 24px;border-radius:22px;border:1px dashed var(--accent);background:var(--accent-soft);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.pyq-cta h3{margin:0 0 4px;font:700 1.25rem var(--f-display)}
+.pyq-cta p{margin:0;color:var(--muted)}
+.pyq-backdrop{position:fixed;inset:0;z-index:100;background:rgba(20,16,16,.45);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px}
+.pyq-sheet{width:min(880px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden}
+.pyq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 10px;border-bottom:1px solid var(--line)}
+.pyq-head h2{margin:2px 0 4px;font:700 1.5rem var(--f-display)}
+.pyq-paper{margin:0;font:400 .8rem var(--f-mono);color:var(--muted)}
+.pyq-jump{display:flex;gap:6px;flex-wrap:wrap;padding:10px 22px;border-bottom:1px solid var(--line)}
+.pyq-jump button{font:600 .8rem var(--f-mono);padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.pyq-jump button:hover{border-color:var(--accent);color:var(--accent)}
+.pyq-body{overflow-y:auto;padding:8px 22px 26px;-webkit-overflow-scrolling:touch}
+.pyq-q{padding:16px 0;border-bottom:1px solid var(--line);scroll-margin-top:8px}
+.pyq-q h3{margin:0 0 8px;font:700 1.2rem var(--f-display);color:var(--accent)}
+.pyq-marks{font:400 .78rem var(--f-mono);color:var(--muted)}
+.pyq-part{margin:10px 0 16px}
+.pyq-ask{margin:0 0 6px;font-weight:600}
+.pyq-ans{padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0}
+.pyq-ans p{margin:6px 0}
+.pyq-ans ul{margin:4px 0;padding-left:18px}
+.pyq-ans .graph{margin:8px 0}
+.pyq-foot{margin:18px 0 0;font:400 .85rem var(--f-mono);color:var(--muted)}
+.chain{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:8px 0}
+.chain span{padding:6px 10px;border-radius:9px;border:1px solid var(--accent);background:var(--accent-soft);font:600 .82rem var(--f-body)}
+.chain i{font-style:normal;color:var(--accent);font-weight:700}
+table.fx td:first-child{white-space:normal;min-width:180px}
+table.fx td:last-child{font-size:.92rem}
+@media (max-width:640px){.pyq-head,.pyq-jump,.pyq-body{padding-left:16px;padding-right:16px}.pyq-backdrop{padding:8px}.pyq-sheet{max-height:calc(100dvh - 16px)}}
+.pyq-ask{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0}
+table.fx{table-layout:fixed;width:100%}table.fx th:first-child{width:40%}
+@media (max-width:640px){.pyq-ans{padding:8px 10px}.pyq-ans td,.pyq-ans th{padding:7px 8px;font-size:.88rem}.pyq-head h2{font-size:1.25rem}}

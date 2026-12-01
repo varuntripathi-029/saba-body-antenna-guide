@@ -74,7 +74,7 @@ export default function Flashcards() {
     <div className="view">
       <h2 className="view-title">Flashcards</h2>
       <p className="lead">
-        Read the question, answer it out loud, then flip. Mark <b>Ate</b> if you knew it or <b>Cooked</b> if you didn't. Cooked cards keep coming
+        Read the question, answer it out loud, then tap the card (or <b>Show answer</b>) to check. Mark <b>Ate</b> if you knew it or <b>Cooked</b> if you didn't. Cooked cards keep coming
         back until you mog them.
       </p>
       <div className="row">
@@ -96,18 +96,31 @@ export default function Flashcards() {
             transition={{ type: 'spring', stiffness: 260, damping: 26 }}
             className="card-slot"
           >
-            <button type="button" className="flip" onClick={() => card && setFlipped((f) => !f)} aria-live="polite">
-              <motion.div className="flip-inner" animate={{ rotateY: flipped ? 180 : 0 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }}>
-                <div className="face front">
-                  <span className="side">{card ? `Question · ${chapterName(card[0])}` : 'Done'}</span>
-                  <span className="txt">{card ? card[1] : 'Deck cleared. You ate every card. Pick another chapter or Shuffle to run it back.'}</span>
-                  <span className="hint">click or space to flip</span>
-                </div>
-                <div className="face back">
-                  <span className="side">Answer</span>
-                  <span className="txt small">{card ? card[2] : ''}</span>
-                </div>
-              </motion.div>
+            {/* Plain reveal instead of a 3D flip: 3D transforms inside a <button> break on Safari/iOS and hid the answer. */}
+            <button
+              type="button"
+              className={`flash${flipped ? ' is-open' : ''}`}
+              onClick={() => card && setFlipped((f) => !f)}
+              aria-expanded={flipped}
+            >
+              <span className="side">{card ? `Question · ${chapterName(card[0])}` : 'Done'}</span>
+              <span className="txt">{card ? card[1] : 'Deck cleared. You ate every card. Pick another chapter or Shuffle to run it back.'}</span>
+              <AnimatePresence initial={false}>
+                {card && flipped && (
+                  <motion.span
+                    className="ans"
+                    aria-live="polite"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <span className="side">Answer</span>
+                    <span className="ans-txt">{card[2]}</span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              {card && <span className="hint">{flipped ? 'tap to hide answer' : 'tap the card (or space) to see the answer'}</span>}
             </button>
           </motion.div>
         </AnimatePresence>
@@ -115,6 +128,9 @@ export default function Flashcards() {
 
       <div className="row">
         <button type="button" className="btn" onClick={() => move(-1)}>← Prev</button>
+        <button type="button" className="btn primary" onClick={() => card && setFlipped((f) => !f)}>
+          {flipped ? 'Hide answer' : 'Show answer'}
+        </button>
         <button type="button" className="btn bad" onClick={again}>Cooked (again)</button>
         <button type="button" className="btn good" onClick={got}>Ate (got it)</button>
         <button type="button" className="btn" onClick={() => move(1)}>Next →</button>

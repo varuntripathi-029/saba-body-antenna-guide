@@ -7,6 +7,7 @@ import ShinyText from '../components/rb/ShinyText';
 import Mermaid from '../components/Mermaid';
 import Figures from '../components/Figures';
 import Rail from '../components/Rail';
+import PyqSheet from '../components/PyqSheet';
 import C from '../lib/content';
 import site from '@site';
 import type { Block, StageRef } from '../types';
@@ -66,6 +67,8 @@ export default function Study({ done, setDone }: Props) {
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const [now, setNow] = useState<{ stage: StageRef; label: string }>({ stage: 0, label: C.sections[0]?.title ?? '' });
   const [show, setShow] = useState(false);
+  const [pyqOpen, setPyqOpen] = useState(false);
+  const closePyq = useCallback(() => setPyqOpen(false), []);
   const pendingScroll = useRef<string | null>(null);
   const anchors = useRef<Anchor[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -226,6 +229,20 @@ export default function Study({ done, setDone }: Props) {
           </section>
         );
       })}
+      {C.PYQ && (
+        <>
+          <div className="pyq-cta">
+            <div>
+              <h3>Done with the notes? Check the past paper.</h3>
+              <p>Every PYQ question with a short answer you can actually write in the exam.</p>
+            </div>
+            <button type="button" className="btn primary big" onClick={() => setPyqOpen(true)}>
+              Open PYQ answers
+            </button>
+          </div>
+          <PyqSheet data={C.PYQ} open={pyqOpen} onClose={closePyq} />
+        </>
+      )}
     </div>
   );
 }
