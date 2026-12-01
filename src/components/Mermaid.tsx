@@ -54,6 +54,11 @@ function getMermaid(): Promise<MermaidApi> {
   return loader;
 }
 
+/** A label that starts with "1. " (or "1) ") is parsed as a Markdown ordered list, and with htmlLabels:false
+ *  mermaid then draws no text at all: tiny empty boxes. Swap the period for U+2024 (one-dot leader),
+ *  which looks the same but isn't list syntax. */
+const fixLabels = (code: string) => code.replace(/(["\[(|]|<br\s*\/?>)(\s*)(\d+)[.)]\s/g, '$1$2$3\u2024 ');
+
 /** Renders a mermaid flowchart once it scrolls near the viewport. */
 export default function Mermaid({ code, title }: { code: string; title: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -73,7 +78,7 @@ export default function Mermaid({ code, title }: { code: string; title: string }
       window.clearTimeout(fallback);
       chain = chain
         .then(() => getMermaid())
-        .then((m) => m.render(`mmd-${++counter}`, code))
+        .then((m) => m.render(`mmd-${++counter}`, fixLabels(code)))
         .then(({ svg }) => {
           if (!cancelled) {
             setSvg(svg);
