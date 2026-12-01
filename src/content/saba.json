@@ -64,6 +64,18 @@
    "label": "Integration"
   },
   {
+   "id": "d1",
+   "label": "Bio sensors"
+  },
+  {
+   "id": "d2",
+   "label": "Optical"
+  },
+  {
+   "id": "d3",
+   "label": "Wearable design"
+  },
+  {
    "id": "fx",
    "label": "Formulas"
   },
@@ -80,7 +92,7 @@
    "blocks": [
     {
      "type": "html",
-     "html": "<p>Sixteen hours. Most people spend that doom-scrolling. You're about to turn it into a grade. Three PDFs, cut into 13 bite-size chapters plus a formula vault. For each one: read the guide (20% of the time), skim the matching slides, then say the flowchart out loud without looking.</p>\n<div class=\"tbl\"><table class=\"plan\">\n<tr><th>PDF</th><th>Chapters</th><th>Time</th></tr>\n<tr><td>SABA 1</td><td>5G · wearable antennas · IoT + smart healthcare · antennas for IoT</td><td>3.5 h</td></tr>\n<tr><td>SABA 2</td><td>Telemetry data links + heating · biosensors · sensing tech · power issues</td><td>5 h</td></tr>\n<tr><td>SABA 7</td><td>Implantable/ingestible antennas · phantoms · <b>SAR</b> · <b>link budget</b> · electronics integration</td><td>6 h</td></tr>\n<tr><td>All</td><td><b>Formula vault</b>: every equation + practice numericals</td><td>1 h</td></tr>\n<tr><td>—</td><td>Last hour: numbers + formulas + flowcharts from memory</td><td>0.5 h</td></tr>\n</table></div>"
+     "html": "<p>Sixteen hours. Most people spend that doom-scrolling. You're about to turn it into a grade. Six PDFs, cut into 16 bite-size chapters plus a formula vault. For each one: read the guide (20% of the time), skim the matching slides, then say the flowchart out loud without looking.</p>\n<div class=\"tbl\"><table class=\"plan\">\n<tr><th>PDF</th><th>Chapters</th><th>Time</th></tr>\n<tr><td>SABA 1</td><td>5G · wearable antennas · IoT + smart healthcare · antennas for IoT</td><td>3 h</td></tr>\n<tr><td>SABA 2</td><td>Telemetry data links + heating · biosensors · sensing tech · power issues</td><td>4.5 h</td></tr>\n<tr><td>SABA 7</td><td>Implantable/ingestible antennas · phantoms · <b>SAR</b> · <b>link budget</b> · electronics integration</td><td>5 h</td></tr>\n<tr><td>New PDFs</td><td>Biomedical sensors · optical biosensors + SPR · wearable antenna design</td><td>2.5 h</td></tr>\n<tr><td>All</td><td><b>Formula vault</b>: every equation + practice numericals</td><td>0.5 h</td></tr>\n<tr><td>—</td><td>Last hour: numbers + formulas + flowcharts from memory</td><td>0.5 h</td></tr>\n</table></div>"
     }
    ]
   },
@@ -527,7 +539,7 @@
     },
     {
      "type": "html",
-     "html": "<h3>Classify sensors by how they interact with the body</h3>\n<div class=\"tbl\"><table>\n<tr><th>Class</th><th>Interaction</th><th>Examples</th></tr>\n<tr><td>Non-invasive (contact)</td><td>on the skin surface, no breaking of skin</td><td>ECG/EEG/EMG electrodes, PPG, pulse oximeter, temperature patch</td></tr>\n<tr><td>Non-contact</td><td>no touch at all (optical, radar, capacitive)</td><td>IR thermometer, capacitive ECG through clothes, radar breathing monitor</td></tr>\n<tr><td>Minimally invasive</td><td>just under the skin / through body openings</td><td>CGM glucose needle, microneedle patch, ingestible capsule</td></tr>\n<tr><td>Invasive (implantable)</td><td>placed inside tissue by surgery</td><td>ICP sensor, implanted glucose sensor, pacemaker leads, neural probes</td></tr>\n</table></div>\n<p>Other ways they classify: by <b>measurand</b> → physical (pressure, temperature, motion), chemical (pH, O₂, glucose), biological/biosensor (enzyme, antibody, DNA); by <b>placement</b> → wearable, implantable, ingestible; by <b>energy</b> → active (needs power) vs passive (self-generating, e.g. thermocouple, piezo).</p>"
+     "html": "<h3>Classify sensors by how they interact with the body</h3>\n<p><b>Noninvasive</b> (no contact, or on the skin) · <b>indwelling / minimally invasive</b> (in a natural body cavity: oral-rectal thermometer, stomach pH) · <b>invasive</b> (surgically implanted). By measurand: <b>physical</b>, <b>chemical</b>, <b>biosensors</b>. Full table in the \"Biomedical sensors\" chapter.</p>"
     },
     {
      "type": "html",
@@ -928,6 +940,218 @@
    ]
   },
   {
+   "id": "d1",
+   "meta": "Biomedical Sensors PDF",
+   "title": "Biomedical sensors: the basics",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "a biomedical sensor is the <b>handshake between electronics and biology</b>. Every question here is one of three things: what can go wrong at that handshake (3 concerns), how you sort sensors (how they touch the body, what they measure), and how the temperature sensors work."
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\nB[\"Biological system (measurand)\"] --> S[\"Sensor (the interface)\"] --> P[\"Signal processor\"] --> D[\"Display and/or storage\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Three concerns at the interface</h3>\n<div class=\"tbl\"><table>\n<tr><th>Concern</th><th>Meaning</th><th>Fix</th></tr>\n<tr><td>1. Sensor affects the body</td><td>its presence changes the very quantity it measures nearby</td><td>minimise interaction with the host</td></tr>\n<tr><td>2. Body affects the sensor</td><td><b>foreign-body reaction</b> attacks/breaks down the package → sensor degrades</td><td>proper (biocompatible) package material</td></tr>\n<tr><td>3. No recalibration</td><td>implanted sensors can't be reached for calibration</td><td>extremely <b>stable</b> characteristics</td></tr>\n</table></div>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\nC[\"Classify biomedical sensors\"] --> U[\"By how they're used with the body\"]\nC --> Q[\"By what they measure\"]\nU --> N[\"Noninvasive: no contact (radiant heat, sound) or on skin (skin thermometer, biopotential electrodes, strain gauge)\"]\nU --> I[\"Indwelling / minimally invasive: in a natural body cavity open to outside (oral-rectal thermometer, intrauterine pressure, stomach pH)\"]\nU --> V[\"Invasive: surgically placed, some tissue damage\"]\nQ --> P[\"Physical: displacement, pressure, flow, temperature\"]\nQ --> CH[\"Chemical: concentration of substances in the host\"]\nQ --> BI[\"Bioanalytical / biosensors: use biological reactions (enzymes) → high sensitivity + selectivity\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Temperature sensors</h3>\n<div class=\"tbl\"><table>\n<tr><th>Sensor</th><th>Principle</th><th>Type</th><th>Remember</th></tr>\n<tr><td>Thermocouple</td><td><b>Seebeck effect</b>: junction of two dissimilar metals → voltage ∝ temperature difference, <code>V ≈ S·ΔT</code></td><td><b>Auto-generator</b> (active, no power needed)</td><td>keep cold junction at constant T; high-input-impedance voltmeter; copper–constantan common; fairly linear</td></tr>\n<tr><td>Resistance thermometer (RTD)</td><td>metal R rises with T (more electron scattering → lower mobility), <code>R = R₀(1 + αΔT)</code></td><td><b>Modulator</b> (passive, needs excitation current)</td><td>coil of thin wire; <b>platinum</b> = widest linear range; sensitivity = TCR <code>α = (1/R)(dR/dT)</code></td></tr>\n<tr><td>Thermistor</td><td>semiconductor: more carriers thermally freed as T rises → R falls, <code>R = R₀ e^{β(1/T − 1/T₀)}</code></td><td>Modulator (passive)</td><td><b>negative TCR</b>, up to <b>100×</b> the TCR of an RTD; non-linear</td></tr>\n<tr><td>Mercury thermometer</td><td>thermal expansion</td><td>—</td><td>non-electronic output</td></tr>\n</table></div>\n<p><b>Displacement and force sensors:</b> two-step transduction. Force → displacement (mechanical → mechanical: mass on a spring, <code>F = m·a = k·x</code>; or a membrane bulging under pressure difference), then displacement → electrical signal (mechanical → electrical).</p>\n<p><b>Physical variables measured:</b> temperature, strain, force, pressure, displacement, position, velocity, acceleration, optical radiation, sound, flow rate, viscosity, EM fields.</p>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Applications</h3>\n<ul>\n<li><b>Biomedical research</b>: continuous research, better biomedical products.</li>\n<li><b>Patient care</b>: monitoring BP, SpO₂, body temperature, ECG.</li>\n<li><b>Specimen analysis</b>: home blood-glucose meters and big automatic blood analysers in clinical labs.</li>\n</ul>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "thermocouple = <b>self-generating</b> (no power). RTD and thermistor = <b>passive</b>, you must push a current through them. RTD has <b>positive</b> TCR, thermistor <b>negative</b> TCR (and ~100× bigger)."
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "meta": "Optical Biosensors PDF",
+   "title": "Optical biosensors and SPR",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "same biosensor chain as before (analyte → bioreceptor → transducer → electronics), but the transducer reads <b>light</b>. Light is fast, very sensitive and often needs <b>no label</b>. The star is <b>SPR</b>: molecules land on a gold film, the refractive index changes, and the angle where reflected light dips moves. That's the whole chapter."
+    },
+    {
+     "type": "html",
+     "html": "<h3>Three ways to sense a biological signal</h3>\n<div class=\"tbl\"><table>\n<tr><th>Chemical</th><th>Electrical</th><th>Optical</th></tr>\n<tr><td>pH probes · gas sensors · ion-selective electrodes</td><td>potentiometric · amperometric · impedance-based</td><td>SPR · fluorescence · luminescence · fiber-optic · interferometric (widest range)</td></tr>\n</table></div>\n<p><b>Why optical:</b> high sensitivity and selectivity · fast / real-time · label-free possible · miniaturisable.</p>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/optical-slide2.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Biosensor block diagram: analyte → bioreceptor → transducer → electronics",
+       "source": "Optical Biosensors · slide 2"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Six types</h3>\n<div class=\"tbl\"><table>\n<tr><th>Type</th><th>Reads</th><th>Plus</th></tr>\n<tr><td>Absorbance / colorimetric</td><td>colour or intensity change</td><td>simple, low cost</td></tr>\n<tr><td>Fluorescence</td><td>emission intensity / spectrum (label absorbs, re-emits longer λ)</td><td>very high sensitivity</td></tr>\n<tr><td>Luminescence</td><td>light generated by a (bio)chemical reaction, no excitation light</td><td>low background</td></tr>\n<tr><td>Surface plasmon resonance</td><td>refractive-index shift at a metal surface</td><td>label-free, real-time</td></tr>\n<tr><td>Fiber-optic</td><td>guided light interacting with the sample (evanescent wave)</td><td>remote, minimally invasive</td></tr>\n<tr><td>Interferometric / photonic</td><td>phase or wavelength shift (ring resonators, interferometers)</td><td>high resolution</td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/optical-slide4.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Six types of optical biosensor",
+       "source": "Optical Biosensors · slide 4"
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\nL[\"Polarized light source\"] --> P[\"Prism\"] --> G[\"Gold film sensor chip (receptors on top, sample in flow channel)\"]\nG --> R[\"Reflected light → detector\"] --> D[\"Dip in intensity at resonance angle\"]\nB[\"Analyte binds → local refractive index changes\"] --> SH[\"Resonance angle shifts → sensorgram (signal vs time)\"]\nD --> SH"
+    },
+    {
+     "type": "html",
+     "html": "<h3>SPR in 5 lines</h3>\n<ul>\n<li>Polarized light hits a thin <b>gold film</b> through a prism (total internal reflection).</li>\n<li>At one angle the photon's in-plane wave vector matches the <b>surface plasmon</b> (free-electron wave at the metal–dielectric interface) → energy is absorbed → <b>dip</b> in reflected intensity.</li>\n<li>Resonance condition: <code>k_x,photon(θ, λ) = k_sp = (ω/c) √(ε_m ε_d / (ε_m + ε_d))</code> (ε_m metal, ε_d dielectric/sample).</li>\n<li>Binding changes ε_d (refractive index) right at the surface → k_sp shifts → resonance <b>angle, wavelength or intensity</b> shifts. Plot vs time = <b>sensorgram</b> (binding kinetics, label-free).</li>\n<li>The <b>evanescent field</b> decays to 1/e within ≈ <b>100–300 nm</b>, so SPR sees only surface-bound mass, not the bulk solution. Metal skin depth <code>δ = 1/√(πfμσ)</code>.</li>\n</ul>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/optical-slide7.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "SPR setup: prism, gold film, flow channel and the sensorgram",
+       "source": "Optical Biosensors · slide 7"
+      },
+      {
+       "src": "figures/optical-slide6.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Evanescent field, penetration depth and the SPR resonance condition",
+       "source": "Optical Biosensors · slide 6"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Pros, cons, optical vs electrochemical</h3>\n<div class=\"tbl\"><table>\n<tr><th>Advantages</th><th>Challenges</th></tr>\n<tr><td>high sensitivity + selectivity · label-free · rapid/real-time · miniaturisation + portability · excellent multiplexing</td><td>matrix interference · photobleaching/photostability · biofouling + non-specific binding · calibration + reproducibility · instrument cost</td></tr>\n</table></div>\n<div class=\"tbl\"><table>\n<tr><th>Feature</th><th>Optical</th><th>Electrochemical</th></tr>\n<tr><td>Transduction</td><td>light</td><td>current / voltage</td></tr>\n<tr><td>Sensitivity</td><td>very high (depends on method)</td><td>high</td></tr>\n<tr><td>Label-free</td><td>often possible</td><td>usually not</td></tr>\n<tr><td>Multiplexing</td><td>excellent</td><td>more limited</td></tr>\n<tr><td>Readout</td><td>optical detector</td><td>electronics</td></tr>\n</table></div>\n<p><b>Future:</b> wearable/implantable continuous monitoring · smart contact lenses (tear analysis) · lab-on-chip · photonic integration · AI/ML interpretation · wireless, <b>battery-less</b> sensors powered by RF energy harvesting (optical sensing + small electronics + rectenna → connected sensing).</p>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "skin depth goes as <b>1/√f</b> (δ = 1/√(πfμσ)), even though the slide writes \"δ ∝ f⁻¹\". If asked, write the full formula and you're safe either way."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "meta": "SABA PDF · wearable antenna design",
+   "title": "Designing wearable antennas",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "a wearable antenna is designed in a fixed order: get it working in <b>free space</b>, then put it <b>on a body phantom</b>, then prove it's <b>safe</b> (SAR, temperature) and <b>tough</b> (bending, crumpling), then build and measure. Pick textiles by <b>conductivity</b> (sets loss, efficiency, gain) and fabric <b>εr ≈ 1–2</b>."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/wear-slide4.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Modes of WBAN communication: off-body, on-body, in-body",
+       "source": "SABA (wearable design) · slide 4"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Challenges and motivation</h3>\n<div class=\"tbl\"><table>\n<tr><th>Size</th><th>Material</th><th>Radiation</th><th>Polarization</th></tr>\n<tr><td>miniaturisation; feasible with low-power circuits, low-noise spectrum, acceptable propagation through tissue</td><td>biocompatible: non-toxic, non-carcinogenic, non-inflammatory</td><td>EM effect on body: near-field coupling, SAR limits</td><td>orientation mismatch; depends on wearable/implant site; needed per band for on/off-body</td></tr>\n</table></div>\n<p><b>Applications:</b> 4G/5G mobile, medical WBAN, tracking and monitoring, sports and fitness, defence, rescue.</p>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Microstrip patch antenna</h3>\n<p>Three layers: <b>ground plane</b> + thin <b>dielectric substrate</b> + metal <b>patch</b> (rectangle, disk, ring, triangle). Design equations for a rectangular patch (f₀, εr, h given):</p>\n<div class=\"tbl\"><table>\n<tr><th>Step</th><th>Formula</th></tr>\n<tr><td>1. Width</td><td><code>W = (c / 2f₀) √(2 / (εr + 1))</code></td></tr>\n<tr><td>2. Effective permittivity</td><td><code>ε_eff = (εr + 1)/2 + (εr − 1)/2 · (1 + 12h/W)^(−1/2)</code></td></tr>\n<tr><td>3. Length extension (fringing)</td><td><code>ΔL = 0.412h (ε_eff + 0.3)(W/h + 0.264) / ((ε_eff − 0.258)(W/h + 0.8))</code></td></tr>\n<tr><td>4. Length</td><td><code>L = c / (2f₀√ε_eff) − 2ΔL</code></td></tr>\n<tr><td>5. Ground plane</td><td><code>L_g = L + 6h</code>, <code>W_g = W + 6h</code></td></tr>\n</table></div>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/wear-slide7.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Microstrip patch: ground, substrate, patch and common shapes",
+       "source": "SABA (wearable design) · slide 7"
+      },
+      {
+       "src": "figures/wear-slide8.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Feeding mechanisms: coaxial probe, microstrip line, proximity, aperture-coupled",
+       "source": "SABA (wearable design) · slide 8"
+      }
+     ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Feeding techniques</h3>\n<div class=\"tbl\"><table>\n<tr><th>Feed</th><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>Coaxial probe</td><td>easy to match; low spurious radiation</td><td>large inductance on thick substrate; needs soldering</td></tr>\n<tr><td>Microstrip line</td><td>monolithic; easy to fabricate; match by inset position</td><td>spurious radiation from the feed line (thick substrate, wide line)</td></tr>\n<tr><td>Proximity coupled</td><td>no contact feed–patch; thick patch substrate + thin feed substrate</td><td>multilayer fabrication</td></tr>\n<tr><td>Aperture coupled</td><td>two substrates (no high-εr penalty on BW/efficiency); no contact; ground plane shields patch from feed + active devices</td><td>multilayer fabrication; higher back-lobe radiation</td></tr>\n</table></div>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Simulation tools (solver → software)</h3>\n<div class=\"tbl\"><table>\n<tr><th>Method</th><th>Tools (company)</th></tr>\n<tr><td>FEM (finite element)</td><td>HFSS (ANSYS), COMSOL (COMSOL Inc., + FETD, DDM)</td></tr>\n<tr><td>MoM (method of moments) / MLFMM</td><td>FEKO (Altair), EMCoS, newFASANT</td></tr>\n<tr><td>FIT (finite integration)</td><td>CST Microwave Studio (+ FEM, MoM, MLFMM)</td></tr>\n<tr><td>FDTD (finite-difference time-domain)</td><td>SEMCAD (SPEAG), XFDTD (Remcom)</td></tr>\n<tr><td>DGTD / FDTD</td><td>Wavenology (WCT)</td></tr>\n</table></div>\n<p><b>Maxwell's equations</b> solved by these tools (with impressed sources J<sub>i</sub>, M<sub>i</sub>):</p>\n<ul>\n<li><code>∇ × E = −M_i − M_c − ∂B/∂t</code></li>\n<li><code>∇ × H = J_i + J_c + ∂D/∂t</code></li>\n<li><code>∇ · D = ρ_ei + ρ_ec</code></li>\n<li><code>∇ · B = ρ_mi + ρ_mc</code></li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Textile materials</h3>\n<div class=\"tbl\"><table>\n<tr><th>Conductive (radiator / ground)</th><th>Non-conductive (substrate)</th></tr>\n<tr><td>copper foil tape (0.035 mm) · <b>ShieldIt Super</b> (rip-stop polyester + Cu + Ni, 0.17 mm) · pure copper polyester taffeta fabric (PCPTF) · woven conductive silver fabric. Key parameter: <b>equivalent conductivity</b> → losses → efficiency and gain</td><td>felt (1 mm, 3 mm) · polyester fleece · jeans · fabrics · also Kapton polyimide, Rohacell foam, FR-4. <b>εr ≈ 1–2</b>; loss tangent must be characterised</td></tr>\n</table></div>\n<ul>\n<li>Connector joint: <b>silver conductive epoxy</b> between textile and SMA (can't solder fabric well).</li>\n<li>Fabrication rules: one single piece of textile per layer (no glue joints, consistent conductivity) · simple, symmetric shape · avoid hard-to-cut corners.</li>\n</ul>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/wear-slide16.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "Textile and flexible substrates, antennas built on them, dielectric measurement",
+       "source": "SABA (wearable design) · slide 16"
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\nA[\"1. Design in free space + parametric optimisation\"] --> B[\"2. On-body co-simulation (1- or 3-layer phantom) + re-optimise\"]\nB --> C[\"3. SAR evaluation + deformation study (bending, crumpling, stretching)\"]\nC --> D[\"4. Fabricate + measure (S11 on body parts, patterns, SAR, temperature)\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Case study: compact wideband antenna on an AMC ground</h3>\n<ul>\n<li>Wideband from merging the <b>ground radiating mode</b> with a <b>quasi current-loop mode</b>; works at 2.45 and 5.8 GHz.</li>\n<li>Planar <b>AMC (artificial magnetic conductor) ground</b> isolates the antenna from the body → less detuning, less back radiation, <b>lower SAR</b>.</li>\n<li>Head model at 2.45 GHz: brain εr 56, σ 1.35 S/m, density 1030 kg/m³; blood c = 3617 J/kg°C, density 1060 kg/m³; perfusion 0.5–0.54 ml/g/min.</li>\n<li>At 10 mm separation the AMC antenna's SAR drops to <b>0.96 W/kg</b> (below the IEEE limit); SAR → ~0 beyond <b>5 cm</b>; peak temperature rise <b>0.42 K &lt; 1 K</b> threshold.</li>\n</ul>\n<p><b>Bioheat (Pennes) equation</b>, tissue heating without thermoregulation:</p>\n<p><code>ρc ∂T/∂t = k∇²T − V_s (T − T₀) + Q</code>, with <code>Q = ρ·SAR</code></p>\n<p>ρ tissue density, c heat capacity, k thermal conductivity, V_s = blood flow × blood heat capacity, T₀ blood temperature. Terms: heat stored = conduction − carried off by blood + heat from RF.</p>"
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "src": "figures/wear-slide28.jpg",
+       "w": 1400,
+       "h": 788,
+       "caption": "SAR and temperature in a CT-sliced head: simple patch vs AMC-backed",
+       "source": "SABA (wearable design) · slide 28"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "fx",
    "meta": "Every formula from SABA 1, 2, 7 + what numericals need",
    "title": "Formula vault: every equation in one place",
@@ -958,6 +1182,10 @@
      "html": "<h3>Sensors</h3>\n<div class=\"tbl\"><table>\n<tr><th>Name</th><th>Formula</th></tr>\n<tr><td>Nernst (potentiometric)</td><td><code>E = E⁰ − (RT / nF) ln Q</code> → ≈ 59.16/n mV per decade at 25 °C</td></tr>\n<tr><td>Amperometric</td><td>current ∝ analyte concentration (Clark O₂ electrode)</td></tr>\n<tr><td>Piezoelectric (mass)</td><td>added mass → resonant frequency drops (Sauerbrey: Δf ∝ −Δm)</td></tr>\n<tr><td>SpO₂</td><td><code>HbO₂ / (HbO₂ + Hb) × 100%</code></td></tr>\n<tr><td>Ratio of ratios</td><td><code>R = (AC/DC)_red / (AC/DC)_IR</code>, <code>SpO₂ ≈ 110 − 25R</code></td></tr>\n<tr><td>Beer–Lambert</td><td><code>A = ε c l</code></td></tr>\n</table></div>"
     },
     {
+     "type": "html",
+     "html": "<h3>Patch design, thermal sensors, bioheat, SPR</h3>\n<div class=\"tbl\"><table>\n<tr><th>Name</th><th>Formula</th></tr>\n<tr><td>Patch width</td><td><code>W = (c / 2f₀) √(2 / (εr + 1))</code></td></tr>\n<tr><td>Patch ε_eff</td><td><code>(εr + 1)/2 + (εr − 1)/2 · (1 + 12h/W)^(−1/2)</code></td></tr>\n<tr><td>Fringing ΔL</td><td><code>0.412h (ε_eff + 0.3)(W/h + 0.264) / ((ε_eff − 0.258)(W/h + 0.8))</code></td></tr>\n<tr><td>Patch length</td><td><code>L = c / (2f₀√ε_eff) − 2ΔL</code></td></tr>\n<tr><td>Ground plane</td><td><code>L_g = L + 6h</code>, <code>W_g = W + 6h</code></td></tr>\n<tr><td>Thermocouple</td><td><code>V ≈ S·ΔT</code> (Seebeck)</td></tr>\n<tr><td>RTD</td><td><code>R = R₀(1 + αΔT)</code>, TCR <code>α = (1/R) dR/dT</code></td></tr>\n<tr><td>Thermistor</td><td><code>R = R₀ e^{β(1/T − 1/T₀)}</code> (negative TCR)</td></tr>\n<tr><td>Bioheat (Pennes)</td><td><code>ρc ∂T/∂t = k∇²T − V_s(T − T₀) + Q</code>, <code>Q = ρ·SAR</code></td></tr>\n<tr><td>SPR resonance</td><td><code>k_x,photon = k_sp = (ω/c) √(ε_m ε_d / (ε_m + ε_d))</code></td></tr>\n<tr><td>Spring / force</td><td><code>F = m·a = k·x</code></td></tr>\n</table></div>"
+    },
+    {
      "type": "trap",
      "label": "Don't get cooked",
      "html": "the classic slip in this paper: using 10 log where 20 log belongs. <b>Γ, E, V → 20 log</b>. <b>Power, efficiency, gain ratio → 10 log</b>. And √ε in the detuning formula, not ε."
@@ -980,7 +1208,7 @@
     },
     {
      "type": "html",
-     "html": "<h3>More question shapes to be ready for</h3>\n<ol>\n<li>Define SAR; draw temperature vs time and SAR vs distance; techniques to reduce SAR; effect of frequency.</li>\n<li>Polarization: definition, types, best one for body-centric links; why in-body matching is hard.</li>\n<li>Numericals: detuned resonance (√ε), efficiency with body loss (10^(−L/10)), return loss from Γ, FSPL + received power + link sustain/fail.</li>\n<li>Pulse oximetry principle + block diagram; classify sensors by interaction with the body.</li>\n<li>Ingestible vs implantable; capsule endoscopy antennas; defibrillator and cochlear implant notes.</li>\n<li>Wearable vs implantable comparison; miniaturization techniques; biocompatible materials.</li>\n<li>MIMO in BAN; 5G wearables: scope, advantages, challenges.</li>\n<li>Biosensor block diagram; EEG and EMG.</li>\n<li>Link margin; wireless charging techniques; rectenna block diagram; how to raise power-transfer efficiency.</li>\n</ol>"
+     "html": "<h3>More question shapes to be ready for</h3>\n<ol>\n<li>Define SAR; draw temperature vs time and SAR vs distance; techniques to reduce SAR; effect of frequency.</li>\n<li>Polarization: definition, types, best one for body-centric links; why in-body matching is hard.</li>\n<li>Numericals: detuned resonance (√ε), efficiency with body loss (10^(−L/10)), return loss from Γ, FSPL + received power + link sustain/fail.</li>\n<li>Pulse oximetry principle + block diagram; classify sensors by interaction with the body.</li>\n<li>Ingestible vs implantable; capsule endoscopy antennas; defibrillator and cochlear implant notes.</li>\n<li>Wearable vs implantable comparison; miniaturization techniques; biocompatible materials.</li>\n<li>MIMO in BAN; 5G wearables: scope, advantages, challenges.</li>\n<li>Biosensor block diagram; EEG and EMG.</li>\n<li>Link margin; wireless charging techniques; rectenna block diagram; how to raise power-transfer efficiency.</li>\n<li>Biomedical sensor: concerns at the interface; classification by use and by measurand; thermocouple vs RTD vs thermistor.</li>\n<li>Optical biosensors: types; SPR principle with diagram; optical vs electrochemical.</li>\n<li>Wearable antenna: challenges; patch design equations; feeding techniques compared; textile materials; design steps; bioheat equation.</li>\n</ol>"
     }
    ]
   }
@@ -989,12 +1217,12 @@
   {
    "id": "a1",
    "name": "SABA1 · 5G communication",
-   "h": 1
+   "h": 0.75
   },
   {
    "id": "a2",
    "name": "SABA1 · Wearable antennas",
-   "h": 1
+   "h": 0.75
   },
   {
    "id": "a3",
@@ -1009,17 +1237,17 @@
   {
    "id": "b1",
    "name": "SABA2 · Telemetry links + heating",
-   "h": 1.5
+   "h": 1.25
   },
   {
    "id": "b2",
    "name": "SABA2 · Biosensors",
-   "h": 1.0
+   "h": 1
   },
   {
    "id": "b3",
    "name": "SABA2 · Sensing technologies",
-   "h": 1.5
+   "h": 1.25
   },
   {
    "id": "b4",
@@ -1034,27 +1262,42 @@
   {
    "id": "c2",
    "name": "SABA7 · Phantoms + tissue",
-   "h": 1.25
+   "h": 1
   },
   {
    "id": "c3",
    "name": "SABA7 · SAR",
-   "h": 1.5
+   "h": 1.25
   },
   {
    "id": "c4",
    "name": "SABA7 · Link budget",
-   "h": 1.5
+   "h": 1.25
   },
   {
    "id": "c5",
    "name": "SABA7 · Electronics + design flow",
+   "h": 0.75
+  },
+  {
+   "id": "d1",
+   "name": "Biomedical Sensors PDF",
+   "h": 0.75
+  },
+  {
+   "id": "d2",
+   "name": "Optical Biosensors PDF",
+   "h": 0.75
+  },
+  {
+   "id": "d3",
+   "name": "SABA · wearable antenna design",
    "h": 1
   },
   {
    "id": "fx",
    "name": "Formula vault + numericals",
-   "h": 1
+   "h": 0.5
   },
   {
    "id": "last",
@@ -1077,7 +1320,10 @@
   "c4": "Link budget is literally a bank statement for your signal. Income: Pt + gains. Expenses: path loss + noise. If you end with more than you need, you're rich (margin > 0). Over 20 dB and you're generational wealth. Under 0 and the doctor gets nothing. Broke behaviour.",
   "c5": "Batteries are basically metal bricks, and metal next to an antenna is a toxic relationship: it detunes. Engineers fix it by cutting slots in the ground plane like a breakup haircut. Then the 9-step design flow, which is the cleanest 10-mark answer in this entire subject. Draw it and flex.",
   "last": "Final boss. Formulas, bands, limits. Lock in, walk in with aura, walk out with a W. Anyone who skipped this half hour is already cooked; you're not anyone.",
-  "fx": "Formula vault. Every equation from the slides plus the ones the numericals need. Screenshot-worthy. Read it twice, then write each formula from memory once. That's it, that's the arc."
+  "fx": "Formula vault. Every equation from the slides plus the ones the numericals need. Screenshot-worthy. Read it twice, then write each formula from memory once. That's it, that's the arc.",
+  "d1": "The sensor is the bouncer at the door between your circuit and the human. Three rules, two ways to sort them, three temperature sensors. Light work.",
+  "d2": "Light goes in, molecules land, light comes out different. SPR is the main character, the other five types are side quests.",
+  "d3": "How a real wearable antenna gets made: patch maths, feed choice, textile drip, then prove it won't cook anyone."
  },
  "FC": [
   [
@@ -1754,6 +2000,121 @@
    "fx",
    "Friis equation?",
    "Pr = Pt Gt Gr (λ/4πd)²."
+  ],
+  [
+   "d1",
+   "Three parts of any instrumentation system?",
+   "Sensor, signal processor, display and/or storage. The biomedical sensor is the interface between instrument and biological system."
+  ],
+  [
+   "d1",
+   "Three concerns for biomedical sensors?",
+   "Sensor can change the measured quantity · body attacks the sensor (foreign-body reaction) · implanted sensors can't be recalibrated, so need very stable characteristics."
+  ],
+  [
+   "d1",
+   "Classify by how sensors are used?",
+   "Noninvasive (no contact or on skin) · indwelling/minimally invasive (natural body cavity: oral-rectal thermometer, intrauterine pressure, stomach pH) · invasive (surgically placed)."
+  ],
+  [
+   "d1",
+   "Classify by measurand?",
+   "Physical (displacement, pressure, flow, temperature) · chemical (concentrations) · bioanalytical/biosensors (biological reactions, high selectivity)."
+  ],
+  [
+   "d1",
+   "Thermocouple principle?",
+   "Seebeck effect at the junction of two dissimilar metals; auto-generator (no power); cold junction at constant T; high-impedance voltmeter; copper–constantan."
+  ],
+  [
+   "d1",
+   "RTD vs thermistor?",
+   "RTD: metal (platinum), R rises with T, positive TCR, linear. Thermistor: semiconductor, negative TCR, up to 100× larger TCR, non-linear. Both passive modulators."
+  ],
+  [
+   "d1",
+   "Applications of biomedical sensors?",
+   "Biomedical research · patient care monitoring (BP, SpO₂, temperature, ECG) · specimen analysis (home glucose meters, lab blood analysers)."
+  ],
+  [
+   "d2",
+   "Why optical biosensors?",
+   "High sensitivity + selectivity, fast/real-time, label-free possible, miniaturisable, excellent multiplexing."
+  ],
+  [
+   "d2",
+   "Six types of optical biosensor?",
+   "Absorbance/colorimetric, fluorescence, luminescence, SPR, fiber-optic, interferometric/photonic."
+  ],
+  [
+   "d2",
+   "SPR principle?",
+   "Polarized light through a prism onto a gold film; at the resonance angle light couples to surface plasmons → reflectance dip. Binding changes surface refractive index → angle shifts → sensorgram."
+  ],
+  [
+   "d2",
+   "SPR resonance condition?",
+   "k_x,photon = k_sp = (ω/c)√(ε_m ε_d/(ε_m + ε_d))."
+  ],
+  [
+   "d2",
+   "Why does SPR only sense surface binding?",
+   "Evanescent field decays within ~100–300 nm of the metal, so only surface-bound mass changes the signal."
+  ],
+  [
+   "d2",
+   "Optical biosensor challenges?",
+   "Matrix interference, photobleaching, biofouling/non-specific binding, calibration/reproducibility, instrument cost."
+  ],
+  [
+   "d3",
+   "Four wearable antenna challenges?",
+   "Size (miniaturisation), material (biocompatible), radiation (near-field coupling, SAR), polarization (orientation mismatch)."
+  ],
+  [
+   "d3",
+   "Patch width formula?",
+   "W = (c/2f₀)√(2/(εr+1))."
+  ],
+  [
+   "d3",
+   "Patch length formula?",
+   "L = c/(2f₀√ε_eff) − 2ΔL."
+  ],
+  [
+   "d3",
+   "Four patch feeds?",
+   "Coaxial probe, microstrip line, proximity coupled, aperture coupled."
+  ],
+  [
+   "d3",
+   "Aperture-coupled feed: pro and con?",
+   "Pro: separate substrates, no contact, ground shields patch from feed. Con: multilayer fabrication, higher back lobe."
+  ],
+  [
+   "d3",
+   "Which solver does HFSS / CST / FEKO / SEMCAD use?",
+   "HFSS = FEM, CST = FIT, FEKO = MoM/MLFMM, SEMCAD and XFDTD = FDTD."
+  ],
+  [
+   "d3",
+   "Key parameter of a conductive textile?",
+   "Equivalent conductivity: sets losses, hence efficiency and gain. Examples: copper foil tape, ShieldIt Super, PCPTF."
+  ],
+  [
+   "d3",
+   "Wearable antenna design steps?",
+   "Free space design + optimise → on-body co-simulation → SAR + deformation (bending, crumpling, stretching) → fabricate + measure."
+  ],
+  [
+   "d3",
+   "Bioheat equation?",
+   "ρc ∂T/∂t = k∇²T − V_s(T − T₀) + Q, Q = ρ·SAR."
+  ],
+  [
+   "d3",
+   "What does an AMC ground do for a wearable antenna?",
+   "Isolates it from the body: less detuning and back radiation, lower SAR (0.96 W/kg at 10 mm in the slides)."
   ]
  ],
  "QZ": [
@@ -2596,6 +2957,102 @@
    ],
    1,
    "Close elements couple; ≥ 15–20 dB isolation and ECC < 0.5 keep diversity useful."
+  ],
+  [
+   "d1",
+   "A stomach pH sensor is which class?",
+   [
+    "Noninvasive",
+    "Indwelling (minimally invasive)",
+    "Invasive",
+    "Non-contact"
+   ],
+   1,
+   "Placed in a natural body cavity open to the outside."
+  ],
+  [
+   "d1",
+   "Which needs no external power to give an output?",
+   [
+    "RTD",
+    "Thermistor",
+    "Thermocouple",
+    "Strain gauge"
+   ],
+   2,
+   "Thermocouple is an auto-generator (Seebeck effect)."
+  ],
+  [
+   "d1",
+   "Thermistors have…",
+   [
+    "positive TCR, lower than RTD",
+    "negative TCR, up to 100× RTD",
+    "zero TCR",
+    "positive TCR, 100× RTD"
+   ],
+   1,
+   "Semiconductor: more carriers as T rises → R falls; TCR up to 100× higher."
+  ],
+  [
+   "d2",
+   "SPR detects binding through a change in…",
+   [
+    "current",
+    "mass on a crystal",
+    "refractive index at the metal surface",
+    "pH"
+   ],
+   2,
+   "Changes in ε_d near the gold film shift the resonance angle."
+  ],
+  [
+   "d2",
+   "Which optical type is label-free and real-time?",
+   [
+    "Fluorescence",
+    "SPR",
+    "Colorimetric",
+    "Luminescence"
+   ],
+   1,
+   "SPR reads refractive-index change directly."
+  ],
+  [
+   "d3",
+   "CST Microwave Studio primarily uses…",
+   [
+    "FEM",
+    "MoM",
+    "FIT",
+    "FDTD"
+   ],
+   2,
+   "Finite integration technique."
+  ],
+  [
+   "d3",
+   "Which feed has higher back-lobe radiation?",
+   [
+    "Coaxial",
+    "Microstrip line",
+    "Proximity",
+    "Aperture coupled"
+   ],
+   3,
+   "The slot in the ground radiates backwards."
+  ],
+  [
+   "d3",
+   "Typical permittivity of felt/fleece substrates?",
+   [
+    "1–2",
+    "4.4",
+    "10.2",
+    "40–55"
+   ],
+   0,
+   "Textiles are mostly air: εr ≈ 1–2."
   ]
  ],
  "WINS": [

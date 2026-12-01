@@ -1,6 +1,6 @@
 import type { SiteConfig, StageRef } from '../types';
 
-const ORDER = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'b4', 'c1', 'c2', 'c3', 'c4', 'c5'];
+const ORDER = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'b4', 'c1', 'c2', 'c3', 'c4', 'c5', 'd1', 'd2', 'd3'];
 
 const site: SiteConfig = {
   key: 'saba',
@@ -19,7 +19,10 @@ const site: SiteConfig = {
     ['Phantoms', 'εr · σ · alumina'],
     ['SAR', '1.6 W/kg · 1 g'],
     ['Link budget', 'Ap − Rp > 20 dB'],
-    ['Integration', 'batteries · design flow']
+    ['Integration', 'batteries · design flow'],
+    ['Sensor basics', 'invasive? · thermistor'],
+    ['Optical', 'SPR · fluorescence'],
+    ['Wearable design', 'patch · feeds · textiles']
   ],
   stageOf: (id) => {
     if (id === 'plan' || id === 'big') return 0;
@@ -49,10 +52,10 @@ const site: SiteConfig = {
   },
   marquee: ['LOCK IN · NO CAP · AURA FARMING · LINK MARGIN > 20 dB · ', 'SENSE → TRANSMIT → DON’T COOK THE PATIENT · '],
   heroStats: [
-    { label: 'chapters', value: 14 },
-    { label: 'flowcharts', value: 20 },
-    { label: 'flashcards', value: 135 },
-    { label: 'quiz questions', value: 70 }
+    { label: 'chapters', value: 17 },
+    { label: 'flowcharts', value: 24 },
+    { label: 'flashcards', value: 158 },
+    { label: 'quiz questions', value: 78 }
   ]
 };
 
