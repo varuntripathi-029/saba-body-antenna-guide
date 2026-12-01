@@ -6,6 +6,9 @@ import FlowViewer from './FlowViewer';
 
 let loader: Promise<MermaidApi> | null = null;
 let counter = 0;
+/** mermaid.render is not safe to run in parallel, so renders go through one chain. */
+let chain: Promise<unknown> = Promise.resolve();
+let pending = 0;
 let refreshTimer: number | undefined;
 
 /** Flowcharts change height after rendering; re-measure scroll-triggered reveals once things settle. */
@@ -62,28 +65,33 @@ export default function Mermaid({ code, title }: { code: string; title: string }
     const el = ref.current;
     if (!el) return;
     let cancelled = false;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        getMermaid()
-          .then((m) => m.render(`mmd-${++counter}`, code))
-          .then(({ svg }) => {
-            if (!cancelled) {
-              setSvg(svg);
-              scheduleRefresh();
-            }
-          })
-          .catch(() => {
-            if (!cancelled) setFailed(true);
-          });
-      },
-      { rootMargin: '600px 0px' }
-    );
+    let started = false;
+    const run = () => {
+      if (started) return;
+      started = true;
+      io.disconnect();
+      window.clearTimeout(fallback);
+      chain = chain
+        .then(() => getMermaid())
+        .then((m) => m.render(`mmd-${++counter}`, code))
+        .then(({ svg }) => {
+          if (!cancelled) {
+            setSvg(svg);
+            scheduleRefresh();
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setFailed(true);
+        });
+    };
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && run(), { rootMargin: '900px 0px' });
+    // Safety net: if the observer never fires (some mobile browsers inside reveal animations), render anyway, staggered.
+    const fallback = window.setTimeout(run, 2500 + 400 * (pending++ % 30));
     io.observe(el);
     return () => {
       cancelled = true;
       io.disconnect();
+      window.clearTimeout(fallback);
     };
   }, [code]);
 
