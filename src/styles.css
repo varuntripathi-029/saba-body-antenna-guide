@@ -327,3 +327,13 @@ td .math .katex{font-size:1.08em}
 }
 @media (max-width:640px){td .math .katex{font-size:.98em}.prose .math .katex{font-size:1.05em}}
 .math-block .katex-display{margin:0;text-align:left}.math-block .katex-display>.katex{text-align:left}
+
+/* chapter bridge: builds on → new here → unlocks */
+.bridge{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.bridge>div{padding:12px 14px;position:relative}
+.bridge>div+div{border-left:1px solid var(--line)}
+.bridge>div:nth-child(2){background:var(--accent-soft)}
+.bridge>div+div::before{content:"→";position:absolute;left:-9px;top:50%;transform:translateY(-50%);width:16px;height:16px;display:grid;place-items:center;font:700 .8rem var(--f-body);color:var(--accent);background:var(--bg);border-radius:50%}
+.bridge-k{font:600 .68rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bridge p{margin:4px 0 0;font-size:.92rem;line-height:1.5}
+@media (max-width:640px){.bridge{grid-template-columns:1fr}.bridge>div+div{border-left:0;border-top:1px solid var(--line)}.bridge>div+div::before{content:"↓";left:14px;top:-9px;transform:none}}
